@@ -164,6 +164,23 @@ section{position:relative}
 .svc-body li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border:1px solid var(--brass);transform:rotate(45deg)}
 
 /* shellac feature */
+.retail{background:var(--cream-2)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.prod{background:var(--white);border:1px solid rgba(176,141,87,.22);border-radius:3px;overflow:hidden;transition:.4s;display:flex;flex-direction:column}
+.prod:hover{transform:translateY(-8px);border-color:var(--brass);box-shadow:0 24px 60px rgba(46,33,24,.1)}
+.prod-media{height:300px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--cream),var(--sand));position:relative;overflow:hidden}
+.prod-media.has-img{background:#fff}
+.prod-media img{width:100%;height:100%;object-fit:contain;padding:28px}
+.prod-mono{font-family:var(--serif);font-size:64px;color:var(--brass);opacity:.55;letter-spacing:.04em;line-height:1}
+.prod-soon{position:absolute;bottom:18px;font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe)}
+.prod-body{padding:32px 30px 38px;display:flex;flex-direction:column;flex:1}
+.prod-body .ptag{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.prod-body h3{font-size:27px;margin:10px 0 14px;color:var(--espresso)}
+.prod-body p{font-size:15px;color:var(--muted);margin-bottom:22px}
+.prod-body ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:auto}
+.prod-body li{font-size:13.5px;color:var(--ink);padding-left:20px;position:relative}
+.prod-body li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border:1px solid var(--brass);transform:rotate(45deg)}
+.prod-cta{text-align:center;margin-top:58px}
 .shellac{background:linear-gradient(180deg,var(--cream),var(--cream-2))}
 .shellac-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
 .shellac-media{border-radius:3px;align-self:center}
@@ -330,7 +347,7 @@ body.en [data-es]{display:none}
 /* ---------- responsive ---------- */
 @media(max-width:960px){
   .exp-grid,.shellac-grid,.cafe-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
-  .svc-grid,.testi-grid{grid-template-columns:1fr}
+  .svc-grid,.testi-grid,.prod-grid{grid-template-columns:1fr}
   .team-grid{grid-template-columns:repeat(2,1fr)}
   .cafe-media{position:static;max-width:420px;margin:0 auto}
   .exp-media{height:420px}
@@ -368,6 +385,7 @@ body.en [data-es]{display:none}
     <nav class="nav-links" id="navlinks">
       <a class="navlink" href="#experiencia" data-es>Experiencia</a><a class="navlink" href="#experiencia" data-en>Experience</a>
       <a class="navlink" href="#servicios" data-es>Servicios</a><a class="navlink" href="#servicios" data-en>Services</a>
+      <a class="navlink" href="#productos" data-es>Productos</a><a class="navlink" href="#productos" data-en>Products</a>
       <a class="navlink" href="#cafe" data-es>Café</a><a class="navlink" href="#cafe" data-en>Café</a>
       <a class="navlink" href="#nosotras" data-es>Nosotras</a><a class="navlink" href="#nosotras" data-en>Our Team</a>
       <a class="navlink" href="#contacto" data-es>Contacto</a><a class="navlink" href="#contacto" data-en>Contact</a>
@@ -503,6 +521,77 @@ body.en [data-es]{display:none}
           </ul>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RETAIL / PRODUCTS ===================== -->
+<section class="sec retail" id="productos">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="label eyebrow" data-es>Productos para llevar a casa</span>
+      <span class="label eyebrow" data-en>Take-home products</span>
+      <h2 class="sec-title" data-es>Llévate el <em>ritual</em> a casa</h2>
+      <h2 class="sec-title" data-en>Take the <em>ritual</em> home</h2>
+      <p class="sec-intro" data-es>Las mismas líneas premium que usamos en el salón, disponibles para que continúes el cuidado entre una visita y otra.</p>
+      <p class="sec-intro" data-en>The same premium lines we use in the salon, available so your care continues between visits.</p>
+    </div>
+    <div class="prod-grid">
+      <article class="prod reveal">
+        <div class="prod-media">
+          <span class="prod-mono">K</span>
+          <span class="prod-soon" data-es>Foto próximamente</span><span class="prod-soon" data-en>Photo coming soon</span>
+        </div>
+        <div class="prod-body">
+          <span class="ptag" data-es>Alta cosmética capilar</span><span class="ptag" data-en>Luxury hair care</span>
+          <h3>Kérastase</h3>
+          <p data-es>Alta cosmética capilar de París. Rituales a la medida de cada cabello: nutrición, reparación, brillo y equilibrio del cuero cabelludo.</p>
+          <p data-en>Luxury hair care from Paris. Rituals tailored to every hair type: nutrition, repair, shine and scalp balance.</p>
+          <ul>
+            <li data-es>Baños y mascarillas a la medida</li><li data-en>Tailored baths & masques</li>
+            <li data-es>Aceites y sérums de acabado</li><li data-en>Finishing oils & serums</li>
+            <li data-es>Rituales de brillo y nutrición</li><li data-en>Shine & nutrition rituals</li>
+          </ul>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="prod-media">
+          <span class="prod-mono">KM</span>
+          <span class="prod-soon" data-es>Foto próximamente</span><span class="prod-soon" data-en>Photo coming soon</span>
+        </div>
+        <div class="prod-body">
+          <span class="ptag" data-es>Lujo con ingredientes naturales</span><span class="ptag" data-en>Naturally derived luxury</span>
+          <h3>Kevin Murphy</h3>
+          <p data-es>Cuidado capilar de lujo australiano, con ingredientes de origen natural y fórmulas concentradas de alto rendimiento.</p>
+          <p data-en>Australian luxury hair care, with naturally derived ingredients and concentrated high-performance formulas.</p>
+          <ul>
+            <li data-es>Shampoo y acondicionador (Wash & Rinse)</li><li data-en>Shampoo & conditioner (Wash & Rinse)</li>
+            <li data-es>Mascarillas y tratamientos</li><li data-en>Masques & treatments</li>
+            <li data-es>Styling y acabado</li><li data-en>Styling & finishing</li>
+          </ul>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="prod-media">
+          <span class="prod-mono">M</span>
+          <span class="prod-soon" data-es>Foto próximamente</span><span class="prod-soon" data-en>Photo coming soon</span>
+        </div>
+        <div class="prod-body">
+          <span class="ptag" data-es>Tecnología japonesa</span><span class="ptag" data-en>Japanese technology</span>
+          <h3>Mucota</h3>
+          <p data-es>Tecnología japonesa para un cabello sedoso y manejable. Hidratación profunda y el icónico acabado Promille.</p>
+          <p data-en>Japanese technology for silky, manageable hair. Deep hydration and the iconic Promille finish.</p>
+          <ul>
+            <li data-es>Shampoo y acondicionador</li><li data-en>Shampoo & conditioner</li>
+            <li data-es>Tratamientos de hidratación (Aire)</li><li data-en>Hydration treatments (Aire)</li>
+            <li data-es>Aceite y leave-in Promille</li><li data-en>Promille oil & leave-in</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="prod-cta reveal">
+      <a href="https://wa.me/526141111302?text=Hola%2C%20me%20interesan%20sus%20productos%20de%20reventa" target="_blank" rel="noopener" class="btn btn-solid" data-es>Pregunta por disponibilidad y precios</a>
+      <a href="https://wa.me/526141111302?text=Hi%2C%20I%27m%20interested%20in%20your%20retail%20products" target="_blank" rel="noopener" class="btn btn-solid" data-en>Ask about availability & pricing</a>
     </div>
   </div>
 </section>
