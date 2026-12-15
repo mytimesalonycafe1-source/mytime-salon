@@ -178,7 +178,12 @@ section{position:relative}
 .prod-body ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:auto}
 .prod-body li{font-size:13.5px;color:var(--ink);padding-left:20px;position:relative}
 .prod-body li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border:1px solid var(--brass);transform:rotate(45deg)}
+.prod-feat{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(176,141,87,.22)}
+.prod-feat-name{font-family:var(--sans);font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.prod-feat-price{font-family:var(--serif);font-size:23px;color:var(--espresso);font-weight:500;white-space:nowrap}
+.prod-feat-price small{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:var(--brass);font-weight:500;margin-left:3px}
 .prod-cta{text-align:center;margin-top:58px}
+.prod-note{text-align:center;margin-top:16px;font-size:12.5px;color:var(--taupe)}
 .shellac{background:linear-gradient(180deg,var(--cream),var(--cream-2))}
 .shellac-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
 .shellac-media{border-radius:3px;align-self:center}
@@ -549,6 +554,10 @@ body.en [data-es]{display:none}
             <li data-es>Aceites y sérums de acabado</li><li data-en>Finishing oils & serums</li>
             <li data-es>Rituales de brillo y nutrición</li><li data-en>Shine & nutrition rituals</li>
           </ul>
+          <div class="prod-feat">
+            <span class="prod-feat-name">Elixir Ultime · 75 ml</span>
+            <span class="prod-feat-price">$1,821 <small>MXN</small></span>
+          </div>
         </div>
       </article>
       <article class="prod reveal">
@@ -565,6 +574,10 @@ body.en [data-es]{display:none}
             <li data-es>Mascarillas y tratamientos</li><li data-en>Masques & treatments</li>
             <li data-es>Styling y acabado</li><li data-en>Styling & finishing</li>
           </ul>
+          <div class="prod-feat">
+            <span class="prod-feat-name">Smooth.Again · 200 ml</span>
+            <span class="prod-feat-price">$986 <small>MXN</small></span>
+          </div>
         </div>
       </article>
       <article class="prod reveal">
@@ -581,13 +594,19 @@ body.en [data-es]{display:none}
             <li data-es>Tratamientos de hidratación (Aire)</li><li data-en>Hydration treatments (Aire)</li>
             <li data-es>Aceite y leave-in Promille</li><li data-en>Promille oil & leave-in</li>
           </ul>
+          <div class="prod-feat">
+            <span class="prod-feat-name">Aire 09 · 100 g</span>
+            <span class="prod-feat-price">$1,050 <small>MXN</small></span>
+          </div>
         </div>
       </article>
     </div>
     <div class="prod-cta reveal">
-      <a href="https://wa.me/526141111302?text=Hola%2C%20me%20interesan%20sus%20productos%20de%20reventa" target="_blank" rel="noopener" class="btn btn-solid" data-es>Pregunta por disponibilidad y precios</a>
-      <a href="https://wa.me/526141111302?text=Hi%2C%20I%27m%20interested%20in%20your%20retail%20products" target="_blank" rel="noopener" class="btn btn-solid" data-en>Ask about availability & pricing</a>
+      <a href="https://wa.me/526141111302?text=Hola%2C%20me%20interesan%20sus%20productos%20de%20reventa" target="_blank" rel="noopener" class="btn btn-solid" data-es>Apártalo por WhatsApp</a>
+      <a href="https://wa.me/526141111302?text=Hi%2C%20I%27m%20interested%20in%20your%20retail%20products" target="_blank" rel="noopener" class="btn btn-solid" data-en>Reserve it on WhatsApp</a>
     </div>
+    <p class="prod-note reveal" data-es>Precio del producto en la foto. Tenemos más presentaciones y productos de cada marca.</p>
+    <p class="prod-note reveal" data-en>Price shown is for the pictured product. We carry more sizes and products from each brand.</p>
   </div>
 </section>
 
