@@ -265,9 +265,18 @@ section{position:relative}
 /* brands */
 .brands{background:var(--white);padding:72px 0;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
 .brands .lab{text-align:center;margin-bottom:38px}
-.brand-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 56px}
-.brand-name{font-family:var(--serif);font-size:26px;letter-spacing:.04em;color:var(--taupe);transition:.3s;font-weight:500}
-.brand-name:hover{color:var(--espresso)}
+.brand-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:36px 58px}
+.brand-mark{display:block;opacity:.92;transition:opacity .3s}
+.brand-mark:hover{opacity:1}
+.brand-mark.cnd{height:44px}
+.brand-mark.kerastase{height:52px}
+.brand-mark.km{height:21px}
+.brand-mark.mucota{height:54px}
+.brand-mark.lendan{height:19px}
+.brand-mark.dyson{height:29px}
+.cnd-unit{display:flex;flex-direction:column;align-items:center;gap:9px}
+.cnd-sub{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:600}
+@media(max-width:600px){.brand-row{gap:26px 40px}.brand-mark.cnd{height:38px}.brand-mark.kerastase{height:44px}.brand-mark.mucota{height:46px}.brand-mark.km{height:18px}.brand-mark.lendan{height:16px}.brand-mark.dyson{height:25px}}
 
 /* testimonials */
 .testi{background:var(--espresso);color:var(--cream)}
@@ -1533,14 +1542,15 @@ body.en [data-es]{display:none}
     <p class="label lab" data-es>Trabajamos con marcas premium</p>
     <p class="label lab" data-en>We work with premium brands</p>
     <div class="brand-row">
-      <span class="brand-name">CND Shellac</span>
-      <span class="brand-name">CND Epic</span>
-      <span class="brand-name">CND Vinylux</span>
-      <span class="brand-name">Kérastase</span>
-      <span class="brand-name">Kevin Murphy</span>
-      <span class="brand-name">Mucota</span>
-      <span class="brand-name">Lendan</span>
-      <span class="brand-name">Dyson</span>
+      <div class="cnd-unit">
+        <img class="brand-mark cnd" src="assets/img/brands/cnd.png" alt="CND" loading="lazy">
+        <span class="cnd-sub">Shellac · Epic · Vinylux</span>
+      </div>
+      <img class="brand-mark kerastase" src="assets/img/brands/kerastase.svg" alt="Kérastase" loading="lazy">
+      <img class="brand-mark km" src="assets/img/brands/km.svg" alt="Kevin Murphy" loading="lazy">
+      <img class="brand-mark mucota" src="assets/img/brands/mucota.png" alt="Mucota" loading="lazy">
+      <img class="brand-mark lendan" src="assets/img/brands/lendan.png" alt="Lendan" loading="lazy">
+      <img class="brand-mark dyson" src="assets/img/brands/dyson.svg" alt="Dyson" loading="lazy">
     </div>
   </div>
 </section>
