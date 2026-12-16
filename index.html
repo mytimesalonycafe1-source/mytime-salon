@@ -164,6 +164,54 @@ section{position:relative}
 .svc-body li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border:1px solid var(--brass);transform:rotate(45deg)}
 
 /* shellac feature */
+.retail{background:var(--cream-2)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.prod{background:var(--white);border:1px solid rgba(176,141,87,.22);border-radius:3px;overflow:hidden;transition:.4s;display:flex;flex-direction:column}
+.prod:hover{transform:translateY(-8px);border-color:var(--brass);box-shadow:0 24px 60px rgba(46,33,24,.1)}
+.prod-media{height:300px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--cream),var(--sand));position:relative;overflow:hidden}
+.prod-media.has-img{background:#fff}
+.prod-media img{width:100%;height:100%;object-fit:contain;padding:28px}
+.prod-body{padding:32px 30px 38px;display:flex;flex-direction:column;flex:1}
+.prod-body .ptag{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.prod-body h3{font-size:27px;margin:10px 0 14px;color:var(--espresso)}
+.prod-body p{font-size:15px;color:var(--muted);margin-bottom:22px}
+.prod-body ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:auto}
+.prod-body li{font-size:13.5px;color:var(--ink);padding-left:20px;position:relative}
+.prod-body li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border:1px solid var(--brass);transform:rotate(45deg)}
+.prod-feat{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(176,141,87,.22)}
+.prod-feat-name{font-family:var(--sans);font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.prod-feat-price{font-family:var(--serif);font-size:23px;color:var(--espresso);font-weight:500;white-space:nowrap}
+.prod-feat-price small{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:var(--brass);font-weight:500;margin-left:3px}
+.prod-cta{text-align:center;margin-top:58px}
+.prod-note{text-align:center;margin-top:16px;font-size:12.5px;color:var(--taupe)}
+.cat-brand{margin-top:70px}
+.cat-brand:first-of-type{margin-top:0}
+.cat-brand-head{display:flex;align-items:baseline;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center;margin-bottom:36px}
+.cat-brand-name{font-family:var(--serif);font-size:clamp(26px,3vw,32px);color:var(--espresso)}
+.cat-brand-tag{font-family:var(--sans);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cat-item{background:var(--white);border:1px solid rgba(176,141,87,.18);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;transition:.35s}
+.cat-item:hover{border-color:var(--brass);transform:translateY(-5px);box-shadow:0 18px 40px rgba(46,33,24,.08)}
+.cat-media{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px}
+.cat-media img{width:100%;height:100%;object-fit:contain}
+.cat-info{padding:14px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;border-top:1px solid rgba(176,141,87,.12)}
+.cat-name{font-family:var(--sans);font-size:12.5px;line-height:1.42;color:var(--ink);flex:1}
+.cat-price{font-family:var(--serif);font-size:18px;color:var(--espresso);font-weight:500}
+.cat-price small{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:var(--brass);margin-left:3px}
+.cat-toggle{margin-top:18px;width:100%;background:none;border:0;padding:4px 0;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:500;transition:color .3s}
+.cat-toggle:hover{color:var(--espresso)}
+.cat-toggle-ic{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-1px);transition:transform .35s}
+.cat-toggle[aria-expanded="true"] .cat-toggle-ic{transform:rotate(-135deg) translateY(-2px)}
+.prod.is-active{border-color:var(--brass);box-shadow:0 24px 60px rgba(46,33,24,.1)}
+.cat-panel{display:none;margin-top:40px;border-top:1px solid rgba(176,141,87,.22);padding-top:38px}
+.cat-panel.open{display:block;animation:catIn .5s ease}
+@keyframes catIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cat-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.cat-panel-title{font-family:var(--serif);font-size:clamp(22px,2.4vw,27px);color:var(--espresso);font-weight:500}
+.cat-panel-title span{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.cat-panel-close{background:none;border:1px solid rgba(176,141,87,.4);border-radius:40px;padding:8px 18px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--espresso);transition:.3s}
+.cat-panel-close:hover{background:var(--espresso);border-color:var(--espresso);color:var(--cream)}
+.cat-close-x{font-size:16px;line-height:1}
 .shellac{background:linear-gradient(180deg,var(--cream),var(--cream-2))}
 .shellac-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
 .shellac-media{border-radius:3px;align-self:center}
@@ -330,8 +378,9 @@ body.en [data-es]{display:none}
 /* ---------- responsive ---------- */
 @media(max-width:960px){
   .exp-grid,.shellac-grid,.cafe-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
-  .svc-grid,.testi-grid{grid-template-columns:1fr}
+  .svc-grid,.testi-grid,.prod-grid{grid-template-columns:1fr}
   .team-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
   .cafe-media{position:static;max-width:420px;margin:0 auto}
   .exp-media{height:420px}
   .gal-grid{column-count:3}
@@ -349,6 +398,7 @@ body.en [data-es]{display:none}
   .scrolled .burger span{background:var(--espresso)}
   .nav-links.open ~ .burger span,.burger.act span{background:var(--cream)}
   .team-grid{grid-template-columns:1fr 1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
   .gal-grid{column-count:2}
   .foot-grid{grid-template-columns:1fr}
   .exp-stats{gap:30px}
@@ -368,6 +418,7 @@ body.en [data-es]{display:none}
     <nav class="nav-links" id="navlinks">
       <a class="navlink" href="#experiencia" data-es>Experiencia</a><a class="navlink" href="#experiencia" data-en>Experience</a>
       <a class="navlink" href="#servicios" data-es>Servicios</a><a class="navlink" href="#servicios" data-en>Services</a>
+      <a class="navlink" href="#productos" data-es>Productos</a><a class="navlink" href="#productos" data-en>Products</a>
       <a class="navlink" href="#cafe" data-es>Café</a><a class="navlink" href="#cafe" data-en>Café</a>
       <a class="navlink" href="#nosotras" data-es>Nosotras</a><a class="navlink" href="#nosotras" data-en>Our Team</a>
       <a class="navlink" href="#contacto" data-es>Contacto</a><a class="navlink" href="#contacto" data-en>Contact</a>
@@ -504,6 +555,792 @@ body.en [data-es]{display:none}
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ===================== RETAIL / PRODUCTS ===================== -->
+<section class="sec retail" id="productos">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="label eyebrow" data-es>Productos para llevar a casa</span>
+      <span class="label eyebrow" data-en>Take-home products</span>
+      <h2 class="sec-title" data-es>Llévate el <em>ritual</em> a casa</h2>
+      <h2 class="sec-title" data-en>Take the <em>ritual</em> home</h2>
+      <p class="sec-intro" data-es>Las mismas líneas premium que usamos en el salón, disponibles para que continúes el cuidado entre una visita y otra. Despliega cada marca para ver todo el catálogo.</p>
+      <p class="sec-intro" data-en>The same premium lines we use in the salon, available so your care continues between visits. Expand each brand to see the full catalog.</p>
+    </div>
+    <div class="prod-grid">
+      <article class="prod reveal">
+        <div class="prod-media has-img"><img src="assets/img/productos/5b13accf-5e81-4eb1-bf46-f2bbf6c80452.jpg" alt="Kérastase Elixir Ultime L&#x27;Huile Originale 75 ml" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="ptag" data-es>Alta cosmética capilar</span><span class="ptag" data-en>Luxury hair care</span>
+          <h3>Kérastase</h3>
+          <p data-es>Alta cosmética capilar de París. Rituales a la medida de cada cabello: nutrición, reparación, brillo y equilibrio del cuero cabelludo.</p><p data-en>Luxury hair care from Paris. Rituals tailored to every hair type: nutrition, repair, shine and scalp balance.</p>
+          <ul>
+            <li data-es>Baños y mascarillas a la medida</li><li data-en>Tailored baths &amp; masques</li>
+            <li data-es>Aceites y sérums de acabado</li><li data-en>Finishing oils &amp; serums</li>
+            <li data-es>Rituales de brillo y nutrición</li><li data-en>Shine &amp; nutrition rituals</li>
+          </ul>
+          <div class="prod-feat">
+            <span class="prod-feat-name">Elixir Ultime · 75 ml</span>
+            <span class="prod-feat-price">$1,821 <small>MXN</small></span>
+          </div>
+          <button class="cat-toggle" type="button" data-panel="cat-kerastase" aria-expanded="false"><span class="cat-toggle-tx" data-es>Ver los 37 productos</span><span class="cat-toggle-tx" data-en>View all 37 products</span><span class="cat-toggle-ic" aria-hidden="true"></span></button>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="prod-media has-img"><img src="assets/img/productos/76b9fd12-c1aa-45ac-81a7-bbdb4c180177.jpg" alt="Kevin Murphy Smooth.Again" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="ptag" data-es>Lujo con ingredientes naturales</span><span class="ptag" data-en>Naturally derived luxury</span>
+          <h3>Kevin Murphy</h3>
+          <p data-es>Cuidado capilar de lujo australiano, con ingredientes de origen natural y fórmulas concentradas de alto rendimiento.</p><p data-en>Australian luxury hair care, with naturally derived ingredients and concentrated high-performance formulas.</p>
+          <ul>
+            <li data-es>Shampoo y acondicionador (Wash &amp; Rinse)</li><li data-en>Shampoo &amp; conditioner (Wash &amp; Rinse)</li>
+            <li data-es>Mascarillas y tratamientos</li><li data-en>Masques &amp; treatments</li>
+            <li data-es>Styling y acabado</li><li data-en>Styling &amp; finishing</li>
+          </ul>
+          <div class="prod-feat">
+            <span class="prod-feat-name">Smooth.Again · 200 ml</span>
+            <span class="prod-feat-price">$986 <small>MXN</small></span>
+          </div>
+          <button class="cat-toggle" type="button" data-panel="cat-kevin" aria-expanded="false"><span class="cat-toggle-tx" data-es>Ver los 48 productos</span><span class="cat-toggle-tx" data-en>View all 48 products</span><span class="cat-toggle-ic" aria-hidden="true"></span></button>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="prod-media has-img"><img src="assets/img/productos/559eec0e-175a-4c6c-976b-262e6c531e56.jpg" alt="Mucota Aire 09" loading="lazy"></div>
+        <div class="prod-body">
+          <span class="ptag" data-es>Tecnología japonesa</span><span class="ptag" data-en>Japanese technology</span>
+          <h3>Mucota</h3>
+          <p data-es>Tecnología japonesa para un cabello sedoso y manejable. Hidratación profunda y el icónico acabado Promille.</p><p data-en>Japanese technology for silky, manageable hair. Deep hydration and the iconic Promille finish.</p>
+          <ul>
+            <li data-es>Shampoo y acondicionador</li><li data-en>Shampoo &amp; conditioner</li>
+            <li data-es>Tratamientos de hidratación (Aire)</li><li data-en>Hydration treatments (Aire)</li>
+            <li data-es>Aceite y leave-in Promille</li><li data-en>Promille oil &amp; leave-in</li>
+          </ul>
+          <div class="prod-feat">
+            <span class="prod-feat-name">Aire 09 · 100 g</span>
+            <span class="prod-feat-price">$1,050 <small>MXN</small></span>
+          </div>
+          <button class="cat-toggle" type="button" data-panel="cat-mucota" aria-expanded="false"><span class="cat-toggle-tx" data-es>Ver los 13 productos</span><span class="cat-toggle-tx" data-en>View all 13 products</span><span class="cat-toggle-ic" aria-hidden="true"></span></button>
+        </div>
+      </article>
+    </div>
+    <div class="cat-panel" id="cat-kerastase" role="region" aria-label="Kérastase">
+      <div class="cat-panel-head">
+        <h4 class="cat-panel-title">Kérastase · <span data-es>todos los productos (37)</span><span data-en>all products (37)</span></h4>
+        <button class="cat-panel-close" type="button" data-panel="cat-kerastase"><span data-es>Cerrar</span><span data-en>Close</span><span class="cat-close-x" aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="cat-grid">
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/5b13accf-5e81-4eb1-bf46-f2bbf6c80452.jpg" alt="Elixir Ultime L&#x27;Huile Originale 75 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Elixir Ultime L&#x27;Huile Originale 75 ml</span>
+              <span class="cat-price">$1,821 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/bfd805b8-e604-436c-9395-5cefc01736f4.jpg" alt="Gloss Absolu Le Parfum 30 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Le Parfum 30 ml</span>
+              <span class="cat-price">$1,821 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/2421877a-6b51-41e5-b901-1fd4bdbf63ed.jpg" alt="Blond Absolu Masque Ultra-Violet 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blond Absolu Masque Ultra-Violet 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/85bd8323-f8d6-417a-ace5-703c4eeeec20.jpg" alt="Chroma Absolu Masque Chroma Filler 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Chroma Absolu Masque Chroma Filler 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/1cc38899-e328-47a6-ad79-c00a8747e6a3.jpg" alt="Densifique Masque Densité 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Densifique Masque Densité 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/854c1f21-e4af-4e3c-b20b-d496a0670bfc.jpg" alt="Discipline Maskeratine 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Discipline Maskeratine 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/a474f856-d828-4fc1-9b18-bd02a7dd5a7e.jpg" alt="Genesis Masque Reconstituant 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Genesis Masque Reconstituant 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/40f992b1-8536-4746-a2b6-310f3061b997.jpg" alt="Gloss Absolu Masque Crème Hydra-Glaze 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Masque Crème Hydra-Glaze 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/2a75e528-0ad7-4d6a-b493-e8a354d93988.jpg" alt="Nutritive Masquintense Riche 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Nutritive Masquintense Riche 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/e0f8b07e-2157-4f8d-a063-341d6b236f8e.jpg" alt="Résistance Masque Force Architecte 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Résistance Masque Force Architecte 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/f5d01b84-2a59-4129-bbbe-7344a7a557d8.jpg" alt="Résistance Masque Thérapiste 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Résistance Masque Thérapiste 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/21c60298-addd-499f-8921-0642ad8d18c2.jpg" alt="Symbiose Masque Revitalisant Essentiel 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Symbiose Masque Revitalisant Essentiel 200 ml</span>
+              <span class="cat-price">$1,727 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/3db8439c-7809-4b61-bedf-76229122bec0.jpg" alt="Chroma Absolu L&#x27;Huile Chroma Éclat 75 ml (recarga)" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Chroma Absolu L&#x27;Huile Chroma Éclat 75 ml (recarga)</span>
+              <span class="cat-price">$1,512 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/0f439016-cd36-4cc0-bb4f-322c77a420e0.jpg" alt="Elixir Ultime L&#x27;Huile Originale 75 ml (recarga)" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Elixir Ultime L&#x27;Huile Originale 75 ml (recarga)</span>
+              <span class="cat-price">$1,512 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/45378750-88d5-47b3-8191-3b12b5c16757.jpg" alt="Genesis Sérum Anti-Chute Fortifiant 90 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Genesis Sérum Anti-Chute Fortifiant 90 ml</span>
+              <span class="cat-price">$1,491 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/71ce10a7-4748-4697-8c76-5c24aaad485a.jpg" alt="Résistance Sérum Thérapiste 30 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Résistance Sérum Thérapiste 30 ml</span>
+              <span class="cat-price">$1,491 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/2b39d6d7-5a22-4fbd-aa9a-721e2a237a40.jpg" alt="Gloss Absolu Bain Crème Hydra-Glaze 500 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Bain Crème Hydra-Glaze 500 ml</span>
+              <span class="cat-price">$1,454 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/120fe548-4783-4240-bf08-ec9308f1c4f1.jpg" alt="Gloss Absolu Bain Hydra-Glaze 500 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Bain Hydra-Glaze 500 ml</span>
+              <span class="cat-price">$1,454 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/c630e07a-7bd9-4b28-9582-dfd913097732.jpg" alt="Gloss Absolu Glaze Drops 45 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Glaze Drops 45 ml</span>
+              <span class="cat-price">$1,391 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/d8d328c0-9eb2-4e2f-9004-be5f45cb650f.jpg" alt="Gloss Absolu Glaze Milk 190 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Glaze Milk 190 ml</span>
+              <span class="cat-price">$1,391 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/709aaf9d-34ab-4186-bfc5-b8ccfd03b19e.jpg" alt="Gloss Absolu Frizz-Glaze Cream 240 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Frizz-Glaze Cream 240 ml</span>
+              <span class="cat-price">$1,390 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/857ba72f-017b-4dc8-bcb8-6e764d993fc2.jpg" alt="Nutritive 8H Magic Night Serum 90 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Nutritive 8H Magic Night Serum 90 ml</span>
+              <span class="cat-price">$1,370 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/aa0f8066-ee9d-4864-be29-333f7a214f88.jpg" alt="Gloss Absolu Fondant Insta Glaze 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Fondant Insta Glaze 250 ml</span>
+              <span class="cat-price">$1,328 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/d12b54e5-4120-4d6a-9be0-2d4791d80482.jpg" alt="Genesis Fondant Renforçateur 200 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Genesis Fondant Renforçateur 200 ml</span>
+              <span class="cat-price">$1,270 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/703e655f-9005-4633-91f1-3bf234ce3615.jpg" alt="Blond Absolu Bain Ultra-Violet 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blond Absolu Bain Ultra-Violet 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/1a9e9396-b3f4-4486-b3fb-dd3722d2ed57.jpg" alt="Chroma Absolu Bain Chroma Respect 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Chroma Absolu Bain Chroma Respect 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/d937ac58-ab66-4b32-82c4-8b971e0d4a7f.jpg" alt="Chroma Absolu Bain Riche Chroma Respect 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Chroma Absolu Bain Riche Chroma Respect 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/cd87fa8b-0a1f-4512-a929-76f349839b29.jpg" alt="Densifique Bain Densité 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Densifique Bain Densité 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/edf80cbb-e9cd-4d36-808e-d71e866ed69c.jpg" alt="Elixir Ultime Le Bain 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Elixir Ultime Le Bain 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/4527eb28-dbcc-411a-b1aa-3d4a6c8c0998.jpg" alt="Genesis Bain Hydra-Fortifiant 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Genesis Bain Hydra-Fortifiant 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/207dac9d-34ea-4075-aee2-bafe1e9c94d1.jpg" alt="Gloss Absolu Bain Crème Hydra-Glaze 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Bain Crème Hydra-Glaze 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/cec18e6d-a0c4-41d7-9d55-8f66e8f5c669.jpg" alt="Gloss Absolu Bain Hydra-Glaze 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Gloss Absolu Bain Hydra-Glaze 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/8690d51f-1aeb-476e-9c5d-6ae5346daf1f.jpg" alt="Nutritive Bain Satin 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Nutritive Bain Satin 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/8777ccc7-db62-4a2d-8701-cb1346d76633.jpg" alt="Nutritive Bain Satin Riche 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Nutritive Bain Satin Riche 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/879124cf-ab49-4aeb-bdfb-767f0a6b24fd.jpg" alt="Résistance Bain Force Architecte 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Résistance Bain Force Architecte 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/97ddbd5b-c730-4e25-9c92-a25959319e76.jpg" alt="Symbiose Bain Pureté Anti-Pelliculaire 250 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Symbiose Bain Pureté Anti-Pelliculaire 250 ml</span>
+              <span class="cat-price">$981 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/c96bb82a-1b87-4aab-8b51-2f08b4b5ef59.jpg" alt="Elixir Ultime L&#x27;Huile Originale 30 ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Elixir Ultime L&#x27;Huile Originale 30 ml</span>
+              <span class="cat-price">$761 <small>MXN</small></span>
+            </div>
+          </article>
+      </div>
+    </div>
+    <div class="cat-panel" id="cat-kevin" role="region" aria-label="Kevin Murphy">
+      <div class="cat-panel-head">
+        <h4 class="cat-panel-title">Kevin Murphy · <span data-es>todos los productos (48)</span><span data-en>all products (48)</span></h4>
+        <button class="cat-panel-close" type="button" data-panel="cat-kevin"><span data-es>Cerrar</span><span data-en>Close</span><span class="cat-close-x" aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="cat-grid">
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/f4f5760d-defd-463d-b59f-ef1740e54891.jpg" alt="RADIATE HYDRATE KIT" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">RADIATE HYDRATE KIT</span>
+              <span class="cat-price">$2,578 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/c1e20b2f-55b9-4ee9-a736-3276d984ad6a.jpg" alt="Re.Store" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Re.Store</span>
+              <span class="cat-price">$1,082 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/c20bfcd2-4cb8-4596-8c44-98ac384e2095.jpg" alt="Young.Again.Masque" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Young.Again.Masque</span>
+              <span class="cat-price">$1,059 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/429b3d43-cb7f-4232-89d2-8edfda65d06c.jpg" alt="Young.Again Oil 100ML" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Young.Again Oil 100ML</span>
+              <span class="cat-price">$993 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/a1a37e5b-0eb4-4604-a574-88ce6f9a891d.jpg" alt="Hydrate-Me.Masque " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Hydrate-Me.Masque </span>
+              <span class="cat-price">$986 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/74e001b0-f833-425d-9d6a-041e0ab31102.jpg" alt="Killer.Curls Masque" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Killer.Curls Masque</span>
+              <span class="cat-price">$986 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/76b9fd12-c1aa-45ac-81a7-bbdb4c180177.jpg" alt="Smooth.Again" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Smooth.Again</span>
+              <span class="cat-price">$986 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/2a463413-90c2-4a1b-b4ad-03e02b59da33.jpg" alt="Leave-In.Repair " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Leave-In.Repair </span>
+              <span class="cat-price">$985 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/52e0fb04-85be-4f6a-acea-3b1fad6bd570.jpg" alt="Blow.Dry Ever.Bounce" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blow.Dry Ever.Bounce</span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/02fad29a-6517-428e-9ba6-db1c7fd843b7.jpg" alt="Blow.Dry Ever.Lift " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blow.Dry Ever.Lift </span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/067c3a71-44c9-4b54-8102-d884dc975c64.jpg" alt="Blow.Dry Ever.Smooth " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blow.Dry Ever.Smooth </span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/208a6c7e-d3b5-452f-bee5-48e2d3a273b9.jpg" alt="Blow.Dry Ever.Thicken " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blow.Dry Ever.Thicken </span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/e1b3f4a1-e8ee-43f2-9fc1-bc0cd58f80f4.jpg" alt="Everlasting.Color Leave-In " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Everlasting.Color Leave-In </span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/55f129bd-09c7-4332-9755-90ec8df910f2.jpg" alt="Everlasting.Colour Rinse " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Everlasting.Colour Rinse </span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/ddd511a2-b33b-4e27-8e64-b7f4eae940a1.jpg" alt="Everlasting.Colour Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Everlasting.Colour Wash</span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/a457dbc2-51ae-4d39-ad82-9ec23f96b846.jpg" alt="Repair-Me.Rinse " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Repair-Me.Rinse </span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/f973116d-5bc0-4cb5-a063-80cfe3fec28c.jpg" alt="Repair-Me.Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Repair-Me.Wash</span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/778b5a90-e17d-49c6-a831-b5bac8c6fb2c.jpg" alt="Young.Again.Rinse " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Young.Again.Rinse </span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/af375d75-4434-427d-8f2c-67d2f8b614a8.jpg" alt="Young.Again.Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Young.Again.Wash</span>
+              <span class="cat-price">$966 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/15c8e6da-46da-4741-9808-10ee083916c5.jpg" alt="Blow.Dry Rinse" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blow.Dry Rinse</span>
+              <span class="cat-price">$944 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/4e1f3183-7df0-42b3-b2c0-7f69643d4306.jpg" alt="Blow.Dry Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blow.Dry Wash</span>
+              <span class="cat-price">$944 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/5e0b5424-f62d-4af9-a1c8-614668c838cd.jpg" alt="Plumping.Rinse" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Plumping.Rinse</span>
+              <span class="cat-price">$944 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/8ae35ec6-93fe-41b7-8bf9-e42c9b0c4173.jpg" alt="Plumping.Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Plumping.Wash</span>
+              <span class="cat-price">$944 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/f4d3e29e-2311-4b89-b6ec-59f084b6b450.jpg" alt="Blonde.Angel " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blonde.Angel </span>
+              <span class="cat-price">$892 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/4061446f-b029-4780-96d5-80718a280ead.jpg" alt="Bedroom.Hair " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Bedroom.Hair </span>
+              <span class="cat-price">$851 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/adc131e3-52ca-4c8e-9a52-a813c1f39d18.jpg" alt="Body.Builder" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Body.Builder</span>
+              <span class="cat-price">$851 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/012de41e-9ae9-423e-891c-20f426e9d719.jpg" alt="Hair.Resort.Spray " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Hair.Resort.Spray </span>
+              <span class="cat-price">$848 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/7a60d309-cfe4-4ff9-8918-b8e25f48b20e.jpg" alt="Session.Spray " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Session.Spray </span>
+              <span class="cat-price">$842 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/2d324660-e72c-4997-ac94-0b8d83e2fb84.jpg" alt="Un.Tangled" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Un.Tangled</span>
+              <span class="cat-price">$842 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/3e55b1e7-485e-425e-8c8a-5c70400a742c.jpg" alt="Session.Spray Flex" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Session.Spray Flex</span>
+              <span class="cat-price">$841 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/327f616d-2672-40b0-875b-d3bb9a389547.jpg" alt="Shimmer.Me Blonde" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Shimmer.Me Blonde</span>
+              <span class="cat-price">$833 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/460f86a4-b554-4afb-9e79-00928f21f469.jpg" alt="Shimmer.Shine" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Shimmer.Shine</span>
+              <span class="cat-price">$832 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/a6393c37-91b2-4032-a58d-9b6db77829b8.jpg" alt="Young.Again Dry" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Young.Again Dry</span>
+              <span class="cat-price">$828 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/09fedc21-5103-4026-b6f7-e4c1d310eec0.jpg" alt="Heated.Defense " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Heated.Defense </span>
+              <span class="cat-price">$823 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/ccdfdc98-9edb-493f-b782-bc1536f62b46.jpg" alt="Touchable" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Touchable</span>
+              <span class="cat-price">$823 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/ffe767f0-1590-4bd7-b9e6-29dfc238b5e3.jpg" alt="Fresh.Hair 250ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Fresh.Hair 250ml</span>
+              <span class="cat-price">$820 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/3f31e0a4-881d-4c03-8e19-6f7789dc1dc2.jpg" alt="Motion.Lotion " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Motion.Lotion </span>
+              <span class="cat-price">$799 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/d17ad1e6-c6ba-4fd5-a48b-005496bf9f31.jpg" alt="Angel.Rinse" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Angel.Rinse</span>
+              <span class="cat-price">$795 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/e4b2f07e-23bc-48b6-89df-5c3eada3b992.jpg" alt="Blonde.Angel.Wash " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Blonde.Angel.Wash </span>
+              <span class="cat-price">$795 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/9b9fdb94-fc06-4ebb-9489-dd1e6ba5b9d9.jpg" alt="Smooth.Aagain.Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Smooth.Aagain.Wash</span>
+              <span class="cat-price">$795 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/500b7f0a-cf87-4978-9dd6-ac892e4ecf76.jpg" alt="Smooth.Again.Rinse" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Smooth.Again.Rinse</span>
+              <span class="cat-price">$795 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/590c9234-7ff2-470d-9715-7201b9f02a30.jpg" alt="Hydrate-Me.Rinse " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Hydrate-Me.Rinse </span>
+              <span class="cat-price">$793 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/0da8daaa-8f40-44e5-b575-c8f3ac55c421.jpg" alt="Hydrate-Me.Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Hydrate-Me.Wash</span>
+              <span class="cat-price">$793 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/4cf8352d-be85-46d3-8b82-c607087ccdab.jpg" alt="Killer.Curls Rinse " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Killer.Curls Rinse </span>
+              <span class="cat-price">$793 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/e8deac87-a8fb-4df6-8f15-4cc0d9574f04.jpg" alt="Killer.Curls Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Killer.Curls Wash</span>
+              <span class="cat-price">$793 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/382028f5-80b7-4591-9064-188369d0fe4d.jpg" alt="Maxi.Wash " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Maxi.Wash </span>
+              <span class="cat-price">$793 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/86a81f89-35d7-4ecb-a9fb-85427a5e54eb.jpg" alt="Angel.Wash" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Angel.Wash</span>
+              <span class="cat-price">$790 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/7e12ef4d-3a22-4eda-befc-bcbdc4198cc6.jpg" alt="NIGHT.SHIFT" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">NIGHT.SHIFT</span>
+              <span class="cat-price">$731 <small>MXN</small></span>
+            </div>
+          </article>
+      </div>
+    </div>
+    <div class="cat-panel" id="cat-mucota" role="region" aria-label="Mucota">
+      <div class="cat-panel-head">
+        <h4 class="cat-panel-title">Mucota · <span data-es>todos los productos (13)</span><span data-en>all products (13)</span></h4>
+        <button class="cat-panel-close" type="button" data-panel="cat-mucota"><span data-es>Cerrar</span><span data-en>Close</span><span class="cat-close-x" aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="cat-grid">
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/3b17c9f0-8fcf-4a59-b873-2e4ea932a4ed.jpg" alt="Mucota Shampoo A/33 250ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Mucota Shampoo A/33 250ml</span>
+              <span class="cat-price">$1,385 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/b5d8b299-2815-4b72-9787-969b3c206ab6.jpg" alt="Aceite 0/00 Promille Oil 150ml" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Aceite 0/00 Promille Oil 150ml</span>
+              <span class="cat-price">$1,253 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/8ccc8e80-2afd-4a7e-9794-0108b70de951.jpg" alt="Cologne Leave in Promille" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Cologne Leave in Promille</span>
+              <span class="cat-price">$1,114 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/2e6625c3-31ae-45c4-a1e2-f6ee02b97829.jpg" alt="Mucota Acondicionador K/53 200gr" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Mucota Acondicionador K/53 200gr</span>
+              <span class="cat-price">$1,086 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/559eec0e-175a-4c6c-976b-262e6c531e56.jpg" alt="Mucota Aire 09" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Mucota Aire 09</span>
+              <span class="cat-price">$1,050 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/7f5e9661-716c-4fe2-a79d-5ca7e9b83c98.jpg" alt="Mucota Aire 03" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Mucota Aire 03</span>
+              <span class="cat-price">$918 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/ea456898-ee8c-457d-9bee-73a9004ca952.jpg" alt="Mucota Aire 04" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Mucota Aire 04</span>
+              <span class="cat-price">$918 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/529def6e-f628-450c-bad7-9aceaaaef251.jpg" alt="Mucota Aire 08" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Mucota Aire 08</span>
+              <span class="cat-price">$897 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/67afb3e9-598d-4b4a-b61b-5bbb5de2e1f3.jpg" alt="Mucota Aire 01" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Mucota Aire 01</span>
+              <span class="cat-price">$888 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/b3b6190c-7f21-437f-bcac-2bf439c41d60.jpg" alt="Mucota Aire 02" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Mucota Aire 02</span>
+              <span class="cat-price">$875 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/d8910fbb-20cc-4875-b3c9-a9de05b2811e.jpg" alt="Shampoo Hidratación 0/00 Promille " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Shampoo Hidratación 0/00 Promille </span>
+              <span class="cat-price">$838 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/6751d1e4-ee3a-4ce4-8182-ae14bf6858b7.jpg" alt="Tratamiento Hidratación 0/00 Promille" loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Tratamiento Hidratación 0/00 Promille</span>
+              <span class="cat-price">$838 <small>MXN</small></span>
+            </div>
+          </article>
+          <article class="cat-item">
+            <div class="cat-media"><img src="assets/img/productos/054a74b2-fe40-481a-9a33-5db6f2aca608.jpg" alt="Aceite 0/00 Promille Oil 50ml " loading="lazy"></div>
+            <div class="cat-info">
+              <span class="cat-name">Aceite 0/00 Promille Oil 50ml </span>
+              <span class="cat-price">$805 <small>MXN</small></span>
+            </div>
+          </article>
+      </div>
+    </div>
+    <div class="prod-cta reveal">
+      <a href="https://wa.me/526141111302?text=Hola%2C%20me%20interesan%20sus%20productos%20de%20reventa" target="_blank" rel="noopener" class="btn btn-solid" data-es>Apártalo por WhatsApp</a>
+      <a href="https://wa.me/526141111302?text=Hi%2C%20I%27m%20interested%20in%20your%20retail%20products" target="_blank" rel="noopener" class="btn btn-solid" data-en>Reserve it on WhatsApp</a>
+    </div>
+    <p class="prod-note reveal" data-es>Precios en pesos (MXN), tomados de nuestro sistema. Pregúntanos por disponibilidad y más presentaciones.</p>
+    <p class="prod-note reveal" data-en>Prices in Mexican pesos (MXN), from our system. Ask us about availability and more sizes.</p>
   </div>
 </section>
 
@@ -834,6 +1671,35 @@ navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlin
 // reveal on scroll
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// catalog accordion (one brand open at a time)
+function catClose(panel){
+  if(!panel) return;
+  panel.classList.remove('open');
+  const t=document.querySelector('.cat-toggle[data-panel="'+panel.id+'"]');
+  if(t){t.setAttribute('aria-expanded','false');const c=t.closest('.prod');if(c)c.classList.remove('is-active');}
+}
+document.querySelectorAll('.cat-toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const panel=document.getElementById(btn.dataset.panel);
+    if(!panel) return;
+    const willOpen=!panel.classList.contains('open');
+    document.querySelectorAll('.cat-panel.open').forEach(catClose);
+    if(willOpen){
+      panel.classList.add('open');
+      btn.setAttribute('aria-expanded','true');
+      const c=btn.closest('.prod');if(c)c.classList.add('is-active');
+      requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}));
+    }
+  });
+});
+document.querySelectorAll('.cat-panel-close').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    catClose(document.getElementById(btn.dataset.panel));
+    const sec=document.getElementById('productos');
+    if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
 
 // form -> whatsapp
 function sendForm(e){
