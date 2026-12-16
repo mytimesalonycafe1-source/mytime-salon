@@ -233,7 +233,7 @@ section{position:relative}
 .cafe .sec-title{color:var(--cream)}
 .cafe .sec-intro{color:rgba(247,241,232,.72)}
 .cafe-grid{display:grid;grid-template-columns:1fr 1fr;gap:66px;align-items:start}
-.cafe-media{border-radius:3px;position:sticky;top:100px;align-self:start}
+.cafe-media{align-self:start;display:flex;flex-direction:column;gap:18px}
 .cafe-media img{width:100%;height:auto;display:block;border-radius:3px}
 .menu-cat{margin-bottom:38px}
 .menu-cat h3{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-2);font-family:var(--sans);font-weight:500;padding-bottom:14px;border-bottom:1px solid rgba(176,141,87,.35);margin-bottom:20px}
@@ -241,7 +241,9 @@ section{position:relative}
 .menu-item .mi-name{font-family:var(--serif);font-size:21px;color:var(--cream)}
 .menu-item .mi-desc{font-size:12.5px;color:rgba(247,241,232,.55);display:block;margin-top:2px;letter-spacing:.02em;font-family:var(--sans)}
 .menu-item .mi-dots{flex:1;border-bottom:1px dotted rgba(176,141,87,.5);transform:translateY(-5px)}
-.menu-item .mi-price{font-family:var(--serif);font-size:20px;color:var(--brass-2)}
+.menu-item .mi-prices{display:flex;gap:18px;justify-content:flex-end;align-items:baseline;min-width:170px}
+.menu-item .mi-price{font-family:var(--serif);font-size:20px;color:var(--brass-2);white-space:nowrap}
+.menu-item .mi-price em{font-style:normal;font-family:var(--sans);font-size:9.5px;letter-spacing:.09em;color:rgba(247,241,232,.5);margin-right:5px;text-transform:uppercase}
 .menu-note{margin-top:14px;font-size:12px;color:rgba(247,241,232,.45);letter-spacing:.04em}
 
 /* team */
@@ -1379,27 +1381,48 @@ body.en [data-es]{display:none}
       <h2 class="sec-title" data-en>Great coffee is part of the <em>ritual</em></h2>
     </div>
     <div class="cafe-grid">
-      <div class="cafe-media reveal"><img src="assets/img/cafe.jpg" alt="Café de especialidad My Time — vaso de marca"></div>
+      <div class="cafe-media reveal">
+        <img src="assets/img/cafe.jpg" alt="Dos bebidas My Time, matcha y café, brindando">
+        <img src="assets/img/cafe-2.jpg" alt="Matcha My Time frente a la barra Coffee Bar">
+      </div>
       <div class="reveal">
         <div class="menu-cat">
-          <h3 data-es>Café de especialidad</h3><h3 data-en>Specialty coffee</h3>
-          <div class="menu-item"><span><span class="mi-name">Espresso</span><span class="mi-desc" data-es>Intenso, cuerpo redondo</span><span class="mi-desc" data-en>Intense, round body</span></span><span class="mi-dots"></span><span class="mi-price">$—</span></div>
-          <div class="menu-item"><span><span class="mi-name">Cappuccino</span><span class="mi-desc" data-es>Espuma sedosa de leche</span><span class="mi-desc" data-en>Silky milk foam</span></span><span class="mi-dots"></span><span class="mi-price">$—</span></div>
-          <div class="menu-item"><span><span class="mi-name">Latte</span><span class="mi-desc" data-es>Suave, con arte latte</span><span class="mi-desc" data-en>Smooth, with latte art</span></span><span class="mi-dots"></span><span class="mi-price">$—</span></div>
-          <div class="menu-item"><span><span class="mi-name">Flat White</span><span class="mi-desc" data-es>Doble ristretto, cremoso</span><span class="mi-desc" data-en>Double ristretto, creamy</span></span><span class="mi-dots"></span><span class="mi-price">$—</span></div>
+          <h3 data-es>Bebidas calientes</h3><h3 data-en>Hot drinks</h3>
+          <div class="menu-item"><span><span class="mi-name" data-es>Café My Time</span><span class="mi-name" data-en>My Time Coffee</span><span class="mi-desc" data-es>Nuestra mezcla de la casa</span><span class="mi-desc" data-en>Our house blend</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$86</span><span class="mi-price"><em>Grande</em>$98</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Espresso</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Sencillo</em>$35</span><span class="mi-price"><em>Doble</em>$44</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Americano</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$40</span><span class="mi-price"><em>Grande</em>$50</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Cappuccino</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$64</span><span class="mi-price"><em>Grande</em>$74</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Latte</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$64</span><span class="mi-price"><em>Grande</em>$74</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Caramel Latte</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$74</span><span class="mi-price"><em>Grande</em>$84</span></span></div>
+          <div class="menu-item"><span><span class="mi-name" data-es>Mocha blanco</span><span class="mi-name" data-en>White mocha</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$74</span><span class="mi-price"><em>Grande</em>$84</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Chai</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$77</span><span class="mi-price"><em>Grande</em>$87</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Matcha</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$77</span><span class="mi-price"><em>Grande</em>$87</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Matcha Ceremonial</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$80</span><span class="mi-price"><em>Grande</em>$98</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Matcha Azul</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$77</span><span class="mi-price"><em>Grande</em>$87</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Taro</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price"><em>Chico</em>$77</span><span class="mi-price"><em>Grande</em>$87</span></span></div>
         </div>
         <div class="menu-cat">
-          <h3 data-es>Fríos & de autor</h3><h3 data-en>Cold & signature</h3>
-          <div class="menu-item"><span><span class="mi-name">Cold Brew</span><span class="mi-desc" data-es>Extracción en frío 18 h</span><span class="mi-desc" data-en>18h cold extraction</span></span><span class="mi-dots"></span><span class="mi-price">$—</span></div>
-          <div class="menu-item"><span><span class="mi-name">Iced Latte</span><span class="mi-desc" data-es>Espresso sobre hielo</span><span class="mi-desc" data-en>Espresso over ice</span></span><span class="mi-dots"></span><span class="mi-price">$—</span></div>
-          <div class="menu-item"><span><span class="mi-name" data-es>Matcha Latte</span><span class="mi-name" data-en>Matcha Latte</span><span class="mi-desc" data-es>Té verde ceremonial</span><span class="mi-desc" data-en>Ceremonial green tea</span></span><span class="mi-dots"></span><span class="mi-price">$—</span></div>
+          <h3 data-es>Bebidas frías</h3><h3 data-en>Cold drinks</h3>
+          <div class="menu-item"><span><span class="mi-name" data-es>Café My Time</span><span class="mi-name" data-en>My Time Coffee</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$98</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Americano</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$59</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Latte</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$75</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Chai</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$85</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Matcha</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$85</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Matcha Ceremonial</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$98</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Matcha Azul</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$85</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Taro</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$85</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Suero</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$70</span></span></div>
         </div>
         <div class="menu-cat">
-          <h3 data-es>Para acompañar</h3><h3 data-en>To pair</h3>
-          <div class="menu-item"><span><span class="mi-name" data-es>Repostería del día</span><span class="mi-name" data-en>Pastry of the day</span><span class="mi-desc" data-es>Horneado fresco</span><span class="mi-desc" data-en>Freshly baked</span></span><span class="mi-dots"></span><span class="mi-price">$—</span></div>
+          <h3 data-es>Postres</h3><h3 data-en>Sweets</h3>
+          <div class="menu-item"><span><span class="mi-name" data-es>Galleta chocolate chip</span><span class="mi-name" data-en>Chocolate chip cookie</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$65</span></span></div>
+          <div class="menu-item"><span><span class="mi-name" data-es>Galleta peanut butter</span><span class="mi-name" data-en>Peanut butter cookie</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$65</span></span></div>
+          <div class="menu-item"><span><span class="mi-name" data-es>Galleta chocolate keto</span><span class="mi-name" data-en>Keto chocolate cookie</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$65</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Tortugas</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$65</span></span></div>
+          <div class="menu-item"><span><span class="mi-name">Tortugón</span></span><span class="mi-dots"></span><span class="mi-prices"><span class="mi-price">$50</span></span></div>
         </div>
-        <p class="menu-note" data-es>◦ Menú de ejemplo — reemplazaremos con tu carta y precios reales.</p>
-        <p class="menu-note" data-en>◦ Sample menu — to be replaced with your real items and prices.</p>
+        <p class="menu-note" data-es>◦ Bebidas calientes en tamaño chico o grande. Precios en MXN, sujetos a cambio.</p>
+        <p class="menu-note" data-en>◦ Hot drinks in small or large size. Prices in MXN, subject to change.</p>
       </div>
     </div>
   </div>
