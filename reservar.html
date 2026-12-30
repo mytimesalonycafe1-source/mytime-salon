@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserva tu cita · My Time Salón y Café</title>
+<meta name="description" content="Reserva tu cita en My Time Salón y Café. Elige servicio, día y hora; el salón te contactará por WhatsApp o llamada para confirmar.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F1E8;--cream-2:#EFE6D8;--sand:#E4D5C1;--taupe:#B49A7E;
+  --brass:#B08D57;--brass-2:#C9A66B;--espresso:#2E2118;--espresso-2:#3E2E22;
+  --terra:#B5744F;--ink:#241A12;--muted:#7C6A57;--white:#FFFDF9;
+  --ok:#3E6E4B;--err:#9B3B2E;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',-apple-system,Segoe UI,sans-serif;
+  --maxw:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:.01em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+.label{font-family:var(--sans);font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--brass)}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;margin-bottom:26px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;padding:17px 34px;border-radius:2px;cursor:pointer;border:1px solid transparent;transition:.35s ease}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-solid{background:var(--espresso);color:var(--cream)}
+.btn-solid:hover:not(:disabled){background:var(--brass);color:#fff}
+.btn-ghost{background:transparent;border-color:currentColor;color:var(--espresso)}
+.btn-ghost:hover:not(:disabled){background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.btn-light{background:var(--cream);color:var(--espresso)}
+.btn-light:hover:not(:disabled){background:var(--brass);color:#fff}
+
+/* nav (calcado de index.html) */
+header{position:fixed;top:0;left:0;width:100%;z-index:100;transition:.4s ease}
+header.scrolled{background:rgba(247,241,232,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(46,33,24,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:82px}
+.brand{display:flex;flex-direction:column;line-height:1;color:var(--espresso);transition:.4s}
+.brand .bm{font-family:'Pinyon Script',cursive;font-size:34px;font-weight:400;letter-spacing:.01em;line-height:.9}
+.brand .bs{font-family:var(--sans);font-size:9px;letter-spacing:.44em;text-transform:uppercase;margin-top:2px;opacity:.85;padding-left:2px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a.navlink{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--espresso);transition:.3s;position:relative}
+.nav-links a.navlink::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--brass);transition:.3s}
+.nav-links a.navlink:hover::after{width:100%}
+.nav-links a.navlink:hover{color:var(--brass-2)}
+.lang{display:flex;gap:2px;align-items:center;font-size:12px;letter-spacing:.12em;color:var(--espresso)}
+.lang button{background:none;border:none;color:inherit;cursor:pointer;font-family:var(--sans);font-size:12px;letter-spacing:.12em;opacity:.5;padding:2px 3px;transition:.25s}
+.lang button.active{opacity:1;color:var(--brass);font-weight:600}
+.nav-cta{padding:12px 24px;font-size:11px}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:24px;height:2px;background:var(--espresso);transition:.3s}
+
+/* reserva */
+.resv{padding:132px 0 96px;min-height:100vh;background:linear-gradient(180deg,var(--cream),var(--cream-2))}
+.resv-head{max-width:640px;margin:0 auto 20px;text-align:center}
+.resv-head .eyebrow{justify-content:center}
+.resv-title{font-size:clamp(34px,4.6vw,52px);color:var(--espresso)}
+.resv-title em{font-style:italic;color:var(--brass)}
+.resv-sub{font-size:16.5px;color:var(--muted);margin-top:18px}
+.card{background:var(--white);border:1px solid var(--sand);border-radius:6px;padding:40px 38px;box-shadow:0 30px 60px rgba(46,33,24,.07);max-width:620px;margin:40px auto 0}
+.stepper{display:flex;gap:8px;justify-content:center;margin:0 auto 6px;max-width:620px}
+.stepper .dot{width:28px;height:4px;border-radius:3px;background:var(--sand);transition:.35s}
+.stepper .dot.on{background:var(--brass)}
+.stepname{text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.step{display:none}
+.step.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.step h2{font-size:27px;color:var(--espresso);margin-bottom:6px}
+.step .shint{font-size:14px;color:var(--muted);margin-bottom:24px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1px solid var(--sand);background:var(--cream);border-radius:2px;font-family:var(--sans);font-size:15px;color:var(--ink);font-weight:300;transition:.3s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brass);background:var(--white)}
+.field textarea{resize:vertical;min-height:90px}
+.field .ferr{display:none;color:var(--err);font-size:13px;letter-spacing:.01em;text-transform:none;margin-top:8px;font-weight:400}
+.field.bad input,.field.bad select{border-color:var(--err)}
+.field.bad .ferr{display:block}
+.telwrap{display:flex;align-items:stretch}
+.telwrap .cc{display:flex;align-items:center;padding:0 14px;border:1px solid var(--sand);border-right:0;background:var(--cream-2);border-radius:2px 0 0 2px;font-size:15px;color:var(--muted)}
+.telwrap input{border-radius:0 2px 2px 0}
+/* aviso de modo demostración (solo ?demo=1) */
+.demo-ribbon{position:fixed;top:0;left:0;width:100%;z-index:200;background:var(--terra);color:#fff;text-align:center;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;font-weight:500;line-height:1.3}
+.slots-day{margin-bottom:22px}
+.slots-day h4{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);border-bottom:1px solid var(--sand);padding-bottom:10px;margin-bottom:14px;font-weight:500}
+.slot-grid{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--sand);background:var(--cream);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;font-family:var(--sans);font-size:14px;color:var(--ink);transition:.25s}
+.chip:hover{border-color:var(--brass)}
+.chip.sel{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.opts{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--sand);border-radius:4px;padding:16px 18px;cursor:pointer;transition:.25s;background:var(--cream)}
+.opt:hover{border-color:var(--brass)}
+.opt.sel{border-color:var(--brass);background:var(--white);box-shadow:0 10px 26px rgba(46,33,24,.06)}
+.opt input{margin-top:3px;accent-color:var(--brass);width:18px;height:18px;flex:none}
+.opt .ot b{display:block;font-size:15.5px;color:var(--espresso);font-weight:500;font-family:var(--sans)}
+.opt .ot small{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.consent{font-size:13px;color:var(--muted);line-height:1.6;background:var(--cream-2);border-radius:3px;padding:14px 16px;margin:4px 0 0}
+.consent b{color:var(--espresso);font-weight:500}
+.privnote{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:18px;padding-top:16px;border-top:1px solid var(--sand)}
+.privnote a{color:var(--brass);border-bottom:1px solid transparent;transition:.3s}
+.privnote a:hover{border-color:var(--brass)}
+.rev{background:var(--cream-2);border-radius:4px;padding:18px 20px;margin-bottom:22px}
+.rev .rrow{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;padding:5px 0}
+.rev .rrow span{color:var(--muted)}
+.rev .rrow b{color:var(--espresso);font-weight:500;text-align:right}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.actions .btn{flex:1;min-width:150px}
+.actions .btn.back{flex:0 0 auto;min-width:0}
+.banner{border-radius:3px;padding:13px 16px;font-size:13.5px;font-weight:400;line-height:1.5;margin-bottom:18px;display:none}
+.banner.show{display:block}
+.banner.err{background:#f6e4e0;color:var(--err);border:1px solid #e3b7ad}
+.banner.info{background:var(--cream-2);color:var(--espresso);border:1px solid var(--sand)}
+.codebox{display:flex;gap:8px;justify-content:center;margin:6px 0 10px}
+.codebox input{flex:1 1 0;min-width:0;max-width:52px;height:58px;text-align:center;font-size:24px;font-family:var(--serif);border:1px solid var(--sand);background:var(--cream);border-radius:4px;color:var(--espresso)}
+.codebox input:focus{outline:none;border-color:var(--brass);background:var(--white)}
+.muted-link{background:none;border:0;cursor:pointer;color:var(--brass);font-family:var(--sans);font-size:13px;padding:0;text-decoration:underline}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(247,241,232,.5);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* promesa de contacto (acuse = promesa, NO recibo) */
+.promise{text-align:center;padding:12px 0}
+.promise .seal{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--brass),var(--terra));display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;margin:0 auto 22px}
+.promise h2{font-size:30px;margin-bottom:16px}
+.promise p{font-size:16px;color:var(--ink);max-width:460px;margin:0 auto 14px;line-height:1.7}
+.promise .fine{font-size:13px;color:var(--muted);margin-top:10px}
+.promise .pcta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* fallback (buzón no disponible) */
+.fallback{text-align:center;padding:10px 0}
+.fallback h2{font-size:26px;color:var(--espresso);margin-bottom:12px}
+.fallback p{color:var(--muted);max-width:440px;margin:0 auto 20px}
+.fallback .pcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* footer (calcado) */
+footer{background:var(--ink);color:rgba(247,241,232,.7);padding:70px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.foot-brand .bm{font-family:'Pinyon Script',cursive;font-size:44px;color:var(--cream);font-weight:400;line-height:1}
+.foot-brand p{margin-top:16px;font-size:14px;max-width:300px}
+.foot-col h4{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-2);margin-bottom:18px;font-weight:500}
+.foot-col a{display:block;font-size:14px;margin-bottom:12px;transition:.3s}
+.foot-col a:hover{color:var(--brass-2)}
+.foot-bottom{border-top:1px solid rgba(247,241,232,.12);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;letter-spacing:.04em;color:rgba(247,241,232,.4)}
+.wa-float{position:fixed;bottom:26px;right:26px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(37,211,102,.4);transition:.35s;color:#fff}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+body:not(.en) [data-en]{display:none}
+body.en [data-es]{display:none}
+
+@media(max-width:680px){
+  .wrap{padding:0 22px}
+  .card{padding:30px 22px;margin-top:28px}
+  .resv{padding:110px 0 70px}
+  .nav-links{position:fixed;inset:0;background:var(--espresso);flex-direction:column;justify-content:center;gap:30px;transform:translateX(100%);transition:.45s;z-index:99}
+  .nav-links.open{transform:none}
+  .nav-links a.navlink{color:var(--cream);font-size:16px}
+  .nav-cta{display:none}
+  .burger{display:flex;z-index:100}
+  .nav-links.open ~ .burger span,.burger.act span{background:var(--cream)}
+  .foot-grid{grid-template-columns:1fr}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-ribbon" id="demo-ribbon" style="display:none" role="status">
+  <span data-es>Modo demostración · no se envía ninguna solicitud real</span>
+  <span data-en>Demo mode · no real request is sent</span>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header id="hd" class="scrolled">
+  <div class="wrap nav">
+    <a href="index.html" class="brand" aria-label="My Time Salón y Café">
+      <span class="bm">My Time</span>
+      <span class="bs">Salón &amp; Café</span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a class="navlink" href="index.html#servicios" data-es>Servicios</a><a class="navlink" href="index.html#servicios" data-en>Services</a>
+      <a class="navlink" href="index.html#productos" data-es>Productos</a><a class="navlink" href="index.html#productos" data-en>Products</a>
+      <a class="navlink" href="index.html#cafe" data-es>Café</a><a class="navlink" href="index.html#cafe" data-en>Café</a>
+      <a class="navlink" href="index.html#contacto" data-es>Contacto</a><a class="navlink" href="index.html#contacto" data-en>Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:22px">
+      <div class="lang">
+        <button id="es-btn" class="active" onclick="setLang('es')">ES</button>
+        <span style="opacity:.4">/</span>
+        <button id="en-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="index.html" class="btn btn-light nav-cta" data-es>Volver al sitio</a>
+      <a href="index.html" class="btn btn-light nav-cta" data-en>Back to site</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== RESERVA ===================== -->
+<main class="resv">
+  <div class="wrap">
+    <div class="resv-head">
+      <span class="label eyebrow" data-es>Reserva en línea</span>
+      <span class="label eyebrow" data-en>Book online</span>
+      <h1 class="resv-title" data-es>Reserva <em>tu tiempo</em></h1>
+      <h1 class="resv-title" data-en>Book <em>your time</em></h1>
+      <p class="resv-sub" data-es>Elige tu servicio, día y hora. El salón te contactará para confirmar tu cita.</p>
+      <p class="resv-sub" data-en>Choose your service, day and time. The salon will contact you to confirm your appointment.</p>
+    </div>
+
+    <div class="stepper" id="stepper" aria-hidden="true">
+      <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+
+    <div class="card">
+
+      <!-- Carga / fallback -->
+      <div class="step on" id="step-load">
+        <p class="shint" data-es>Cargando horarios disponibles…</p>
+        <p class="shint" data-en>Loading available times…</p>
+      </div>
+
+      <div class="step" id="step-fallback">
+        <div class="fallback">
+          <h2 data-es>Reserva por WhatsApp o llamada</h2>
+          <h2 data-en>Book by WhatsApp or phone</h2>
+          <p data-es>Por ahora no hay horarios para reservar en línea. Escríbenos por WhatsApp o llámanos y con gusto te agendamos.</p>
+          <p data-en>Online booking isn't available right now. Message us on WhatsApp or give us a call and we'll gladly book you.</p>
+          <div class="pcta">
+            <a class="btn btn-solid" href="https://wa.me/526141111302" target="_blank" rel="noopener" data-es>Escribir por WhatsApp</a>
+            <a class="btn btn-solid" href="https://wa.me/526141111302" target="_blank" rel="noopener" data-en>Message on WhatsApp</a>
+            <a class="btn btn-ghost" href="tel:+526145416329" data-es>Llamar al salón</a>
+            <a class="btn btn-ghost" href="tel:+526145416329" data-en>Call the salon</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 1: servicio / sucursal / horario -->
+      <div class="step" id="step-1">
+        <div class="stepname" data-es>Paso 1 de 4</div><div class="stepname" data-en>Step 1 of 4</div>
+        <h2 data-es>Servicio y horario</h2><h2 data-en>Service &amp; time</h2>
+        <p class="shint" data-es>Elige qué te harás y cuándo. Solo mostramos horarios con lugar.</p>
+        <p class="shint" data-en>Pick what you'd like and when. We only show times with availability.</p>
+
+        <div class="banner info" id="slot-gone" role="status">
+          <span data-es>Ese horario ya se ocupó. Elige otro, por favor.</span>
+          <span data-en>That time was just taken. Please pick another.</span>
+        </div>
+
+        <div class="field" id="f-branch" style="display:none">
+          <label for="in-branch"><span data-es>Sucursal</span><span data-en>Branch</span></label>
+          <select id="in-branch"></select>
+        </div>
+
+        <div class="field">
+          <label for="in-service"><span data-es>Servicio</span><span data-en>Service</span></label>
+          <select id="in-service"></select>
+        </div>
+
+        <div class="field" style="margin-bottom:8px">
+          <label data-es>Día y hora</label><label data-en>Day &amp; time</label>
+        </div>
+        <div id="slots"></div>
+        <div class="banner info" id="noslots">
+          <span data-es>No hay horarios para este servicio en los próximos días. Prueba otro servicio o escríbenos por WhatsApp.</span>
+          <span data-en>No times for this service in the coming days. Try another service or message us on WhatsApp.</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-solid" id="to-2" disabled data-es>Continuar</button>
+          <button class="btn btn-solid" id="to-2b" disabled data-en>Continue</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: datos -->
+      <div class="step" id="step-2">
+        <div class="stepname" data-es>Paso 2 de 4</div><div class="stepname" data-en>Step 2 of 4</div>
+        <h2 data-es>Tus datos</h2><h2 data-en>Your details</h2>
+        <p class="shint" data-es>Para apartar tu solicitud y poder confirmarte.</p>
+        <p class="shint" data-en>So we can hold your request and confirm with you.</p>
+
+        <div class="field" id="f-name">
+          <label for="in-name"><span data-es>Nombre</span><span data-en>First name</span></label>
+          <input type="text" id="in-name" maxlength="60" autocomplete="given-name">
+          <span class="ferr" role="alert" data-es>Escribe tu nombre.</span><span class="ferr" role="alert" data-en>Enter your first name.</span>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="in-phone"><span data-es>Celular (WhatsApp)</span><span data-en>Mobile (WhatsApp)</span></label>
+          <div class="telwrap"><span class="cc">+52</span><input type="tel" id="in-phone" inputmode="numeric" maxlength="12" placeholder="614 123 4567" autocomplete="tel-national"></div>
+          <span class="ferr" role="alert" data-es>Captura tu celular a 10 dígitos.</span><span class="ferr" role="alert" data-en>Enter your 10-digit mobile number.</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-ghost back" data-back="1" data-es>Atrás</button><button class="btn btn-ghost back" data-back="1" data-en>Back</button>
+          <button class="btn btn-solid" id="to-3" data-es>Enviar código</button><button class="btn btn-solid" id="to-3b" data-en>Send code</button>
+        </div>
+      </div>
+
+      <!-- Paso 3: verificación -->
+      <div class="step" id="step-3">
+        <div class="stepname" data-es>Paso 3 de 4</div><div class="stepname" data-en>Step 3 of 4</div>
+        <h2 data-es>Verifica tu celular</h2><h2 data-en>Verify your mobile</h2>
+        <p class="shint"><span data-es>Te enviamos un código de 6 dígitos por WhatsApp o SMS a</span><span data-en>We sent a 6-digit code by WhatsApp or SMS to</span> <b id="phone-echo"></b>.</p>
+        <div class="banner err" id="code-err" role="alert"></div>
+        <div class="codebox" id="codebox" role="group" aria-label="Código de 6 dígitos">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+        </div>
+        <p style="text-align:center;margin-top:6px">
+          <button class="muted-link" id="resend" data-es>Reenviar código</button><button class="muted-link" id="resendb" data-en>Resend code</button>
+        </p>
+        <div class="actions">
+          <button class="btn btn-ghost back" data-back="2" data-es>Atrás</button><button class="btn btn-ghost back" data-back="2" data-en>Back</button>
+          <button class="btn btn-solid" id="to-4" disabled data-es>Continuar</button><button class="btn btn-solid" id="to-4b" disabled data-en>Continue</button>
+        </div>
+      </div>
+
+      <!-- Paso 4: contacto + confirmar -->
+      <div class="step" id="step-4">
+        <div class="stepname" data-es>Paso 4 de 4</div><div class="stepname" data-en>Step 4 of 4</div>
+        <h2 data-es>Confirma tu solicitud</h2><h2 data-en>Confirm your request</h2>
+        <p class="shint" data-es>Revisa lo que pediste y cómo quieres que te contactemos.</p>
+        <p class="shint" data-en>Review your request and how you'd like to be contacted.</p>
+
+        <div class="rev" id="review"></div>
+
+        <div class="field" style="margin-bottom:12px">
+          <label data-es>¿Cómo te contactamos?</label><label data-en>How should we contact you?</label>
+        </div>
+        <div class="opts" id="contact-opts">
+          <label class="opt sel" data-channel="whatsapp">
+            <input type="radio" name="contact" value="whatsapp" checked>
+            <span class="ot">
+              <b data-es>Por WhatsApp</b><b data-en>By WhatsApp</b>
+              <small data-es>Te escribimos al celular que verificaste.</small><small data-en>We'll message the mobile you verified.</small>
+            </span>
+          </label>
+          <label class="opt" data-channel="call">
+            <input type="radio" name="contact" value="call">
+            <span class="ot">
+              <b data-es>Por llamada</b><b data-en>By phone call</b>
+              <small data-es>Te llamamos para confirmar.</small><small data-en>We'll call you to confirm.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="consent" id="consent-box">
+          <span data-es><b>Al pedir tu cita aceptas recibir por WhatsApp los avisos de ella. Responde BAJA para dejar de recibirlos.</b></span>
+          <span data-en><b>Al pedir tu cita aceptas recibir por WhatsApp los avisos de ella. Responde BAJA para dejar de recibirlos.</b> (By requesting your appointment you agree to receive its notices via WhatsApp. Reply BAJA to stop.)</span>
+        </div>
+
+        <div class="banner err" id="submit-err" style="margin-top:18px" role="alert"></div>
+
+        <div class="privnote">
+          <span data-es>Al enviar, tu nombre, celular y el servicio y horario elegidos se envían a nuestro componente de reservas para que el salón los recoja. El código de verificación se manda por WhatsApp o SMS. No pedimos datos de pago. Consulta el </span>
+          <span data-en>When you send, your name, mobile and the chosen service and time are sent to our booking component for the salon to pick up. The verification code is sent by WhatsApp or SMS. We never ask for payment details. See our </span>
+          <a href="privacidad.html" target="_blank" data-es>aviso de privacidad</a><a href="privacidad.html" target="_blank" data-en>privacy notice</a>.
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-ghost back" data-back="3" data-es>Atrás</button><button class="btn btn-ghost back" data-back="3" data-en>Back</button>
+          <button class="btn btn-solid" id="submit" data-es>Enviar solicitud</button><button class="btn btn-solid" id="submitb" data-en>Send request</button>
+        </div>
+      </div>
+
+      <!-- Resultado: PROMESA DE CONTACTO (acuse = promesa, no recibo) -->
+      <div class="step" id="step-done">
+        <div class="promise">
+          <div class="seal">✓</div>
+          <p class="fine" id="demo-done-note" style="display:none;color:var(--terra);font-weight:500;margin-bottom:10px">
+            <span data-es>Ejemplo — en modo demostración no se envió ninguna solicitud.</span>
+            <span data-en>Example — in demo mode no request was sent.</span>
+          </p>
+          <h2 data-es>Solicitud enviada</h2><h2 data-en>Request sent</h2>
+          <p data-es>Te contactaremos por WhatsApp o llamada para confirmar tu cita, a más tardar el siguiente día hábil. Aún no es una cita confirmada.</p>
+          <p data-en>We'll contact you by WhatsApp or phone to confirm your appointment, no later than the next business day. It isn't a confirmed appointment yet.</p>
+          <p class="fine" data-es>Si no sabes de nosotros, llámanos al <a href="tel:+526145416329" style="color:var(--brass)">+52 614 541 6329</a> o escríbenos por <a href="https://wa.me/526141111302" target="_blank" style="color:var(--brass)">WhatsApp</a>.</p>
+          <p class="fine" data-en>If you don't hear from us, call us at <a href="tel:+526145416329" style="color:var(--brass)">+52 614 541 6329</a> or message us on <a href="https://wa.me/526141111302" target="_blank" style="color:var(--brass)">WhatsApp</a>.</p>
+          <div class="pcta">
+            <a class="btn btn-ghost" href="index.html" data-es>Volver al sitio</a><a class="btn btn-ghost" href="index.html" data-en>Back to site</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="bm">My Time</span>
+        <p data-es>Salón premium de manos, pies y cabello con barra de café de especialidad. Tu tiempo, tu ritual.</p>
+        <p data-en>Premium salon for hands, feet and hair with a specialty coffee bar. Your time, your ritual.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-es>Explora</h4><h4 data-en>Explore</h4>
+        <a href="index.html#servicios" data-es>Servicios</a><a href="index.html#servicios" data-en>Services</a>
+        <a href="index.html#cafe" data-es>Café</a><a href="index.html#cafe" data-en>Café</a>
+        <a href="index.html#nosotras" data-es>Nosotras</a><a href="index.html#nosotras" data-en>Our Team</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-es>Síguenos</h4><h4 data-en>Follow us</h4>
+        <a href="https://www.instagram.com/mytimesalonycafe/" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/61569001865676/" target="_blank">Facebook</a>
+        <a href="https://wa.me/526141111302" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> My Time Salon y Café · <a href="privacidad.html">Aviso de privacidad</a></span>
+      <span data-es>Hecho con cuidado · Shellac® y CND® son marcas de CND.</span>
+      <span data-en>Made with care · Shellac® and CND® are trademarks of CND.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/526141111302" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.6 1.4 5.6 1.4h.2c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.7-.3-.5c-1-1.6-1.5-3.4-1.5-5.3C4.9 9.5 9.9 4.9 16 4.9c5.5 0 10.1 4.5 10.1 10.1 0 5.5-4.6 9.8-10.1 9.8zm5.6-7.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.4-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+/* =========================================================================
+   RW-5 · Pantalla de reserva — llama SOLO a los endpoints públicos del buzón.
+   "Internet pide; el POS decide": esto crea una SOLICITUD, nunca una cita.
+
+   ACTIVACIÓN (post-despliegue del buzón, gate Cloudflare de Cesar+Infra):
+   1) Pon la URL del Worker en API_BASE (sin diagonal final).
+   2) Enlaza esta página desde index.html (CTA "Reservar"/"Book" → reservar.html)
+      y quita noindex si se quiere indexar.
+   Mientras API_BASE esté vacío, la página muestra el fallback "llámanos"
+   (nunca horarios falsos). Con ?demo=1 se inyectan datos de muestra SOLO para
+   revisión visual (no toca ningún servidor).
+   ========================================================================= */
+const API_BASE = ""; // TODO (activación): "https://<worker-de-reservas>"  — sin "/" final
+const CONSENT = { version: "avisos-v1", text: "Al pedir tu cita aceptas recibir por WhatsApp los avisos de ella. Responde BAJA para dejar de recibirlos." };
+const TZ = "America/Chihuahua"; // horas en ms epoch → se muestran en la hora local del salón (Chihuahua)
+const DEMO = new URLSearchParams(location.search).get("demo") === "1";
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---- modo demostración (solo revisión visual; no toca ningún servidor) ---- */
+if(DEMO){
+  document.getElementById('demo-ribbon').style.display = 'block';
+  document.getElementById('hd').style.top = '30px';
+  document.getElementById('demo-done-note').style.display = 'block';
+}
+
+/* ---- idioma / nav ---- */
+function setLang(l){
+  const en = l === 'en';
+  document.body.classList.toggle('en', en);
+  document.documentElement.lang = l;
+  document.getElementById('es-btn').classList.toggle('active', l === 'es');
+  document.getElementById('en-btn').classList.toggle('active', en);
+  // las casillas del código no tienen etiqueta visible: su nombre accesible sigue al idioma
+  const cb = document.getElementById('codebox'); if(cb) cb.setAttribute('aria-label', en ? '6-digit code' : 'Código de 6 dígitos');
+  document.querySelectorAll('#codebox input').forEach((inp,i) => inp.setAttribute('aria-label', (en ? 'Digit ' : 'Dígito ') + (i+1)));
+}
+const isEn = () => document.body.classList.contains('en');
+const burger = document.getElementById('burger'), navlinks = document.getElementById('navlinks');
+burger.addEventListener('click', () => { navlinks.classList.toggle('open'); burger.classList.toggle('act'); });
+
+/* ---- deviceId aleatorio y estable por navegador ---- */
+function randId(){
+  if(crypto.randomUUID) return crypto.randomUUID();
+  if(crypto.getRandomValues){ const a = new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2,'0')).join(''); }
+  return String(Date.now()) + Math.random().toString(16).slice(2);
+}
+function deviceId(){
+  let d = localStorage.getItem('mt_device');
+  if(!d){ d = randId(); localStorage.setItem('mt_device', d); }
+  return d;
+}
+
+/* ---- estado ---- */
+const state = { avail:null, branchId:null, serviceId:null, startsAt:null, firstName:'', phone:'', verificationId:null };
+let slotGone = false; // true cuando volvemos al Paso 1 porque el horario elegido ya se ocupó
+
+/* ---- navegación de pasos ---- */
+const STEPS = ['step-1','step-2','step-3','step-4'];
+function showStep(id){
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('on'));
+  const el = document.getElementById(id); if(el) el.classList.add('on');
+  const stp = document.getElementById('stepper');
+  const idx = STEPS.indexOf(id);
+  stp.style.display = idx >= 0 ? 'flex' : 'none';
+  if(idx >= 0) stp.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i <= idx));
+  if(el){ const h = [...el.querySelectorAll('h2')].find(x => x.offsetParent !== null) || el.querySelector('h2'); if(h){ h.setAttribute('tabindex','-1'); h.focus({ preventScroll:true }); } }
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => showStep('step-' + b.dataset.back)));
+
+/* ---- formato ---- */
+const fmtDay = ms => new Intl.DateTimeFormat('es-MX', { weekday:'long', day:'2-digit', month:'long', timeZone:TZ }).format(new Date(ms));
+const fmtDayEn = ms => new Intl.DateTimeFormat('en-US', { weekday:'long', month:'long', day:'2-digit', timeZone:TZ }).format(new Date(ms));
+const fmtTime = ms => new Intl.DateTimeFormat('es-MX', { hour:'2-digit', minute:'2-digit', hour12:true, timeZone:TZ }).format(new Date(ms));
+const dayKey = ms => new Intl.DateTimeFormat('en-CA', { year:'numeric', month:'2-digit', day:'2-digit', timeZone:TZ }).format(new Date(ms));
+
+/* ---- API ---- */
+async function api(path, opts){
+  if(!API_BASE) throw new Error('no_api');
+  const r = await fetch(API_BASE + path, opts);
+  let body = null; try { body = await r.json(); } catch(e){}
+  return { ok:r.ok, status:r.status, body };
+}
+
+/* ---- demo (solo revisión visual) ---- */
+function demoAvail(){
+  const now = Date.now(), H = 3600e3, D = 86400e3;
+  const base = now + D; // mañana
+  const slot = (dayOffset, hour, svc) => ({ serviceId:svc, branchId:'br_demo', startsAt: new Date(new Date(base + dayOffset*D).setHours(hour,0,0,0)).getTime() });
+  return {
+    version:1, expiresAt: now + 15*60e3, serverTime: now,
+    branches:[{ branchId:'br_demo', name:'Plaza Hollywood' }],
+    services:[{ serviceId:'svc_mani', name:'Manicure Shellac', durationMin:60 }, { serviceId:'svc_pedi', name:'Pedicure spa', durationMin:75 }, { serviceId:'svc_cabello', name:'Tratamiento de cabello', durationMin:90 }],
+    slots:[ slot(0,11,'svc_mani'), slot(0,13,'svc_mani'), slot(0,16,'svc_pedi'), slot(1,10,'svc_mani'), slot(1,12,'svc_cabello'), slot(1,17,'svc_pedi'), slot(2,11,'svc_cabello') ]
+  };
+}
+
+/* ---- carga de disponibilidad ---- */
+async function loadAvailability(){
+  try{
+    let data;
+    if(DEMO){ data = demoAvail(); }
+    else{
+      const r = await api('/v1/availability', { method:'GET' });
+      if(!r.ok || !r.body) throw new Error('unavailable');
+      data = r.body;
+    }
+    if(!Array.isArray(data.services) || !Array.isArray(data.branches) || !Array.isArray(data.slots)) throw new Error('unavailable');
+    if(!data.services.length || !data.branches.length || !data.slots.length){ return showStep('step-fallback'); }
+    state.avail = data;
+    initStep1();
+    document.getElementById('slot-gone').classList.toggle('show', slotGone);
+    slotGone = false;
+    showStep('step-1');
+  }catch(e){
+    showStep('step-fallback');
+  }
+}
+
+/* ---- Paso 1 ---- */
+function initStep1(){
+  const a = state.avail;
+  const selB = document.getElementById('in-branch'), selS = document.getElementById('in-service');
+  if(a.branches.length > 1){
+    document.getElementById('f-branch').style.display = '';
+    selB.innerHTML = a.branches.map(b => `<option value="${esc(b.branchId)}">${esc(b.name)}</option>`).join('');
+    state.branchId = a.branches[0].branchId;
+    selB.onchange = () => { state.branchId = selB.value; renderSlots(); };
+  } else { state.branchId = a.branches[0].branchId; }
+  selS.innerHTML = a.services.map(s => `<option value="${esc(s.serviceId)}">${esc(s.name)}</option>`).join('');
+  state.serviceId = a.services[0].serviceId;
+  selS.onchange = () => { state.serviceId = selS.value; state.startsAt = null; renderSlots(); };
+  renderSlots();
+}
+function renderSlots(){
+  const a = state.avail, cont = document.getElementById('slots');
+  const list = a.slots.filter(s => s.serviceId === state.serviceId && s.branchId === state.branchId).sort((x,y) => x.startsAt - y.startsAt);
+  document.getElementById('noslots').classList.toggle('show', list.length === 0);
+  const byDay = {};
+  list.forEach(s => { (byDay[dayKey(s.startsAt)] = byDay[dayKey(s.startsAt)] || []).push(s); });
+  cont.innerHTML = Object.keys(byDay).sort().map(k => {
+    const ms0 = byDay[k][0].startsAt;
+    const chips = byDay[k].map(s => `<button type="button" class="chip" aria-pressed="false" data-ms="${esc(s.startsAt)}">${esc(fmtTime(s.startsAt))}</button>`).join('');
+    return `<div class="slots-day"><h4><span data-es>${esc(cap(fmtDay(ms0)))}</span><span data-en>${esc(cap(fmtDayEn(ms0)))}</span></h4><div class="slot-grid">${chips}</div></div>`;
+  }).join('');
+  cont.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+    cont.querySelectorAll('.chip').forEach(c => { c.classList.remove('sel'); c.setAttribute('aria-pressed','false'); });
+    ch.classList.add('sel'); ch.setAttribute('aria-pressed','true');
+    state.startsAt = Number(ch.dataset.ms);
+    setCont(true);
+  }));
+  state.startsAt = null; setCont(false);
+}
+function setCont(on){ document.getElementById('to-2').disabled = !on; document.getElementById('to-2b').disabled = !on; }
+const goStep2 = () => showStep('step-2');
+document.getElementById('to-2').addEventListener('click', goStep2);
+document.getElementById('to-2b').addEventListener('click', goStep2);
+
+/* ---- Paso 2 ---- */
+document.getElementById('in-phone').addEventListener('input', e => {
+  let d = e.target.value.replace(/\D/g,'').slice(0,10);
+  e.target.value = d.replace(/(\d{3})(\d{0,3})(\d{0,4})/, (m,a,b,c) => [a,b,c].filter(Boolean).join(' '));
+});
+function validStep2(){
+  let ok = true;
+  const name = document.getElementById('in-name').value.trim();
+  const phone = document.getElementById('in-phone').value.replace(/\D/g,'');
+  document.getElementById('f-name').classList.toggle('bad', name.length < 1);
+  document.getElementById('f-phone').classList.toggle('bad', phone.length !== 10);
+  if(name.length < 1 || phone.length !== 10) ok = false;
+  if(ok){ state.firstName = name; state.phone = '+52' + phone; }
+  return ok;
+}
+async function sendCode(btn, btnb){
+  if(!validStep2()) return;
+  const lbl = isEn() ? 'Sending…' : 'Enviando…';
+  btn.disabled = btnb.disabled = true; const old = btn.innerHTML; btn.innerHTML = btnb.innerHTML = '<span class="spin"></span> ' + lbl;
+  try{
+    if(DEMO){ state.verificationId = 'ver_demo'; }
+    else{
+      const r = await api('/v1/verify/start', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ phone: state.phone, deviceId: deviceId() }) });
+      if(r.status === 429){ throw new Error(isEn() ? 'Too many attempts. Try again in a bit.' : 'Demasiados intentos. Prueba de nuevo en un rato.'); }
+      if(!r.ok || !r.body || !r.body.verificationId){ throw new Error(isEn() ? "Couldn't send the code. Message us on WhatsApp." : 'No se pudo enviar el código. Escríbenos por WhatsApp.'); }
+      state.verificationId = r.body.verificationId;
+    }
+    document.getElementById('phone-echo').textContent = '+52 ' + state.phone.slice(3).replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
+    document.getElementById('code-err').classList.remove('show');
+    clearCode();
+    showStep('step-3');
+    document.querySelector('#codebox input').focus();
+  }catch(err){
+    alert(err.message);
+  }finally{
+    btn.disabled = btnb.disabled = false; btn.innerHTML = btnb.innerHTML = old;
+  }
+}
+document.getElementById('to-3').addEventListener('click', e => sendCode(e.target, document.getElementById('to-3b')));
+document.getElementById('to-3b').addEventListener('click', e => sendCode(document.getElementById('to-3'), e.target));
+
+/* ---- Paso 3: código ---- */
+const codeInputs = [...document.querySelectorAll('#codebox input')];
+function codeValue(){ return codeInputs.map(i => i.value).join(''); }
+function clearCode(){ codeInputs.forEach(i => i.value=''); setVerify(); }
+function setVerify(){ const ok = codeValue().length === 6; document.getElementById('to-4').disabled = !ok; document.getElementById('to-4b').disabled = !ok; }
+codeInputs.forEach((inp,i) => {
+  inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g,'').slice(0,1); if(inp.value && i < 5) codeInputs[i+1].focus(); setVerify(); });
+  inp.addEventListener('keydown', e => { if(e.key === 'Backspace' && !inp.value && i > 0) codeInputs[i-1].focus(); });
+  inp.addEventListener('paste', e => { const t = (e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6); if(t){ e.preventDefault(); t.split('').forEach((c,j) => { if(codeInputs[j]) codeInputs[j].value = c; }); codeInputs[Math.min(t.length,5)].focus(); setVerify(); } });
+});
+function doResend(){ clearCode(); const b = document.getElementById('to-3'); sendCode(b, document.getElementById('to-3b')); }
+document.getElementById('resend').addEventListener('click', doResend);
+document.getElementById('resendb').addEventListener('click', doResend);
+const goStep4 = () => { buildReview(); showStep('step-4'); };
+document.getElementById('to-4').addEventListener('click', goStep4);
+document.getElementById('to-4b').addEventListener('click', goStep4);
+
+/* ---- Paso 4: review + canal + envío ---- */
+function svcName(id){ const s = state.avail.services.find(x => x.serviceId === id); return s ? s.name : id; }
+function brName(id){ const b = state.avail.branches.find(x => x.branchId === id); return b ? b.name : id; }
+function buildReview(){
+  const r = document.getElementById('review');
+  const rows = [
+    [{es:'Servicio',en:'Service'}, esc(svcName(state.serviceId))],
+    (state.avail.branches.length > 1 ? [{es:'Sucursal',en:'Branch'}, esc(brName(state.branchId))] : null),
+    [{es:'Día',en:'Day'}, `<span data-es>${cap(fmtDay(state.startsAt))}</span><span data-en>${cap(fmtDayEn(state.startsAt))}</span>`],
+    [{es:'Hora',en:'Time'}, fmtTime(state.startsAt)],
+    [{es:'Nombre',en:'Name'}, esc(state.firstName)],
+    [{es:'Celular',en:'Mobile'}, '+52 ' + state.phone.slice(3).replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')]
+  ].filter(Boolean);
+  r.innerHTML = rows.map(([lab,val]) => `<div class="rrow"><span data-es>${lab.es}</span><span data-en>${lab.en}</span><b>${val}</b></div>`).join('');
+}
+const contactOpts = document.getElementById('contact-opts');
+function syncContact(){
+  const val = contactOpts.querySelector('input:checked').value;
+  contactOpts.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.dataset.channel === val));
+  document.getElementById('consent-box').style.display = val === 'whatsapp' ? '' : 'none';
+}
+contactOpts.querySelectorAll('input[name="contact"]').forEach(r => r.addEventListener('change', syncContact));
+function chosenChannel(){ return contactOpts.querySelector('input:checked').value; }
+
+async function submitRequest(btn, btnb){
+  const wantsCall = chosenChannel() === 'call';
+  const payload = { verificationId: state.verificationId, code: codeValue(), serviceId: state.serviceId, branchId: state.branchId, startsAt: state.startsAt, firstName: state.firstName, channel: 'web', wantsCall };
+  if(!wantsCall) payload.consent = { version: CONSENT.version, text: CONSENT.text };
+  const err = document.getElementById('submit-err'); err.classList.remove('show');
+  const lbl = isEn() ? 'Sending…' : 'Enviando…'; const old = btn.innerHTML;
+  btn.disabled = btnb.disabled = true; btn.innerHTML = btnb.innerHTML = '<span class="spin"></span> ' + lbl;
+  try{
+    if(DEMO){ await new Promise(r => setTimeout(r,600)); showStep('step-done'); return; }
+    const r = await api('/v1/requests', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    if(r.ok && r.body && r.body.requestId){
+      showStep('step-done'); return;
+    }
+    const code = r.body && r.body.error;
+    const map = {
+      bad_code: isEn() ? 'The code is incorrect. Check it and try again.' : 'El código es incorrecto. Revísalo e inténtalo de nuevo.',
+      code_expired: isEn() ? 'The code expired. Go back and request a new one.' : 'El código caducó. Regresa y pide uno nuevo.',
+      too_many_attempts: isEn() ? 'Too many attempts. Request a new code.' : 'Demasiados intentos. Pide un código nuevo.',
+      open_request_exists: isEn() ? 'You already have an open request. We\'ll contact you soon.' : 'Ya tienes una solicitud en curso. Te contactaremos pronto.',
+      slot_unavailable: isEn() ? 'That time is no longer available — please pick another.' : 'Ese horario ya no alcanza: elige otro.',
+      consent_mismatch: isEn() ? 'Please try again.' : 'Inténtalo de nuevo, por favor.'
+    };
+    const msg = map[code] || (r.status === 429
+      ? (isEn() ? 'Too many attempts. Try again in a bit.' : 'Demasiados intentos. Prueba de nuevo en un rato.')
+      : (isEn() ? "We couldn't send your request. Message us on WhatsApp and we'll book you." : 'No pudimos enviar tu solicitud. Escríbenos por WhatsApp y te agendamos.'));
+    err.textContent = msg; err.classList.add('show');
+    if(code === 'slot_unavailable'){ slotGone = true; await loadAvailability(); }
+  }catch(e){
+    err.textContent = isEn() ? "We couldn't reach the booking service. Message us on WhatsApp." : 'No pudimos conectar con el servicio de reservas. Escríbenos por WhatsApp.';
+    err.classList.add('show');
+  }finally{
+    btn.disabled = btnb.disabled = false; btn.innerHTML = btnb.innerHTML = old;
+  }
+}
+document.getElementById('submit').addEventListener('click', e => submitRequest(e.target, document.getElementById('submitb')));
+document.getElementById('submitb').addEventListener('click', e => submitRequest(document.getElementById('submit'), e.target));
+
+/* ---- util ---- */
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* ---- arranque ---- */
+loadAvailability();
+</script>
+</body>
+</html>
