@@ -305,14 +305,16 @@ body.en [data-es]{display:none}
       <div class="step" id="step-3">
         <div class="stepname" data-es>Paso 3 de 4</div><div class="stepname" data-en>Step 3 of 4</div>
         <h2 data-es>Verifica tu celular</h2><h2 data-en>Verify your mobile</h2>
-        <p class="shint"><span data-es>Te enviamos un código de 6 dígitos por WhatsApp o SMS a</span><span data-en>We sent a 6-digit code by WhatsApp or SMS to</span> <b id="phone-echo"></b>.</p>
+        <p class="shint"><span data-es>Te mandamos un código de 6 dígitos por WhatsApp a</span><span data-en>We sent a 6-digit code by WhatsApp to</span> <b id="phone-echo"></b>. <span data-es>Puede tardar un momento. Aún no apartamos nada: solo verificamos tu número.</span><span data-en>It may take a moment. Nothing is booked yet — we're only verifying your number.</span></p>
         <div class="banner err" id="code-err" role="alert"></div>
         <div class="codebox" id="codebox" role="group" aria-label="Código de 6 dígitos">
           <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5"><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
         </div>
-        <p style="text-align:center;margin-top:6px">
-          <button class="muted-link" id="resend" data-es>Reenviar código</button><button class="muted-link" id="resendb" data-en>Resend code</button>
-        </p>
+        <div class="recovery" style="text-align:center;margin-top:10px;line-height:2.1">
+          <button class="muted-link" id="resend" data-es>¿No te llegó? Reenviar</button><button class="muted-link" id="resendb" data-en>Didn't arrive? Resend</button><br>
+          <button class="muted-link" id="wrongnum" data-es>¿Número equivocado? Corrígelo</button><button class="muted-link" id="wrongnumb" data-en>Wrong number? Fix it</button><br>
+          <span class="shint" style="margin:0;font-size:13px" data-es>¿Sin WhatsApp? Llámanos al número fijo <a href="tel:+526145416329" style="color:var(--brass)">+52 614 541 6329</a> o al celular <a href="tel:+526141111302" style="color:var(--brass)">614 111 1302</a>, al que también puedes dejar un mensaje de texto.</span><span class="shint" style="margin:0;font-size:13px" data-en>No WhatsApp? Call our landline <a href="tel:+526145416329" style="color:var(--brass)">+52 614 541 6329</a> or our mobile <a href="tel:+526141111302" style="color:var(--brass)">614 111 1302</a>, where you can also leave a text message.</span>
+        </div>
         <div class="actions">
           <button class="btn btn-ghost back" data-back="2" data-es>Atrás</button><button class="btn btn-ghost back" data-back="2" data-en>Back</button>
           <button class="btn btn-solid" id="to-4" disabled data-es>Continuar</button><button class="btn btn-solid" id="to-4b" disabled data-en>Continue</button>
@@ -356,8 +358,8 @@ body.en [data-es]{display:none}
         <div class="banner err" id="submit-err" style="margin-top:18px" role="alert"></div>
 
         <div class="privnote">
-          <span data-es>Al enviar, tu nombre, celular y el servicio y horario elegidos se envían a nuestro componente de reservas para que el salón los recoja. El código de verificación se manda por WhatsApp o SMS. No pedimos datos de pago. Consulta el </span>
-          <span data-en>When you send, your name, mobile and the chosen service and time are sent to our booking component for the salon to pick up. The verification code is sent by WhatsApp or SMS. We never ask for payment details. See our </span>
+          <span data-es>Al enviar, tu nombre, celular y el servicio y horario elegidos se envían a nuestro componente de reservas para que el salón los recoja. El código de verificación se manda por WhatsApp, a través de Meta. No pedimos datos de pago. Consulta el </span>
+          <span data-en>When you send, your name, mobile and the chosen service and time are sent to our booking component for the salon to pick up. The verification code is sent via WhatsApp, through Meta. We never ask for payment details. See our </span>
           <a href="privacidad.html" target="_blank" data-es>aviso de privacidad</a><a href="privacidad.html" target="_blank" data-en>privacy notice</a>.
         </div>
 
@@ -630,6 +632,7 @@ async function sendCode(btn, btnb){
     clearCode();
     showStep('step-3');
     document.querySelector('#codebox input').focus();
+    startResendCooldown(30);
   }catch(err){
     alert(err.message);
   }finally{
@@ -652,6 +655,22 @@ codeInputs.forEach((inp,i) => {
 function doResend(){ clearCode(); const b = document.getElementById('to-3'); sendCode(b, document.getElementById('to-3b')); }
 document.getElementById('resend').addEventListener('click', doResend);
 document.getElementById('resendb').addEventListener('click', doResend);
+/* Reenvío con espera visible (inv. 25c): tras cada envío el reenvío queda en cuenta regresiva. */
+let resendTimer = null;
+function setResendText(n){
+  const es = document.getElementById('resend'), en = document.getElementById('resendb');
+  if(n > 0){ es.textContent = 'Reenviar en ' + n + ' s'; en.textContent = 'Resend in ' + n + 's'; es.disabled = en.disabled = true; }
+  else { es.textContent = '¿No te llegó? Reenviar'; en.textContent = "Didn't arrive? Resend"; es.disabled = en.disabled = false; }
+}
+function startResendCooldown(sec){
+  clearInterval(resendTimer);
+  let n = sec; setResendText(n);
+  resendTimer = setInterval(() => { n--; setResendText(n); if(n <= 0) clearInterval(resendTimer); }, 1000);
+}
+/* «¿Número equivocado? Corrígelo» → vuelve al paso del celular (queda precargado) para verificar el número NUEVO (inv. 25c). */
+function goFixPhone(){ clearInterval(resendTimer); showStep('step-2'); const ph = document.getElementById('in-phone'); if(ph) ph.focus(); }
+document.getElementById('wrongnum').addEventListener('click', goFixPhone);
+document.getElementById('wrongnumb').addEventListener('click', goFixPhone);
 const goStep4 = () => { buildReview(); showStep('step-4'); };
 document.getElementById('to-4').addEventListener('click', goStep4);
 document.getElementById('to-4b').addEventListener('click', goStep4);
