@@ -439,7 +439,7 @@ body.en [data-es]{display:none}
    ========================================================================= */
 const API_BASE = ""; // TODO (activación): "https://<worker-de-reservas>"  — sin "/" final
 const CONSENT = { version: "avisos-v1", text: "Al pedir tu cita aceptas recibir por WhatsApp los avisos de ella. Responde BAJA para dejar de recibirlos." };
-const TZ = "America/Chihuahua"; // horas en ms epoch → se muestran en la hora local del salón (Chihuahua)
+const TZ = "America/Mexico_City"; // Chihuahua capital usa la misma hora que CDMX (UTC−6, sin horario de verano) — confirmado por Cesar 30-dic. Zona robusta en todos los dispositivos (America/Chihuahua da −7 en navegadores con tzdata vieja)
 const DEMO = new URLSearchParams(location.search).get("demo") === "1";
 
 document.getElementById('yr').textContent = new Date().getFullYear();
