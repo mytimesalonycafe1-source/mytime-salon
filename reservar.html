@@ -433,6 +433,14 @@ body.en [data-es]{display:none}
    1) Pon la URL del Worker en API_BASE (sin diagonal final).
    2) Enlaza esta página desde index.html (CTA "Reservar"/"Book" → reservar.html)
       y quita noindex si se quiere indexar.
+   3) Canales (RW-7): enlaza esta página desde cada canal con su ?canal=
+      — Instagram (link in bio / sticker de Historias): reservar.html?canal=instagram
+      — Facebook (botón "Reservar" / enlace de la página): reservar.html?canal=facebook
+      — WhatsApp (enlace en el perfil o mensaje de bienvenida): reservar.html?canal=whatsapp
+      Instagram NO se conecta a la agenda: solo manda a la clienta a esta página
+      (la solicitud llega a «Solicitudes» marcada con ese origen). Leer/responder
+      mensajes directos de IG/WhatsApp (un bot que agende por chat) es otra fase
+      (permisos de Meta aparte): la "activación de WhatsApp".
    Mientras API_BASE esté vacío, la página muestra el fallback "llámanos"
    (nunca horarios falsos). Con ?demo=1 se inyectan datos de muestra SOLO para
    revisión visual (no toca ningún servidor).
@@ -441,6 +449,12 @@ const API_BASE = ""; // TODO (activación): "https://<worker-de-reservas>"  — 
 const CONSENT = { version: "avisos-v1", text: "Al pedir tu cita aceptas recibir por WhatsApp los avisos de ella. Responde BAJA para dejar de recibirlos." };
 const TZ = "America/Mexico_City"; // Chihuahua capital usa la misma hora que CDMX (UTC−6, sin horario de verano) — confirmado por Cesar 30-dic. Zona robusta en todos los dispositivos (America/Chihuahua da −7 en navegadores con tzdata vieja)
 const DEMO = new URLSearchParams(location.search).get("demo") === "1";
+// RW-7 · canal de ORIGEN de la reserva (inv. 34: el embudo es el mismo; el canal solo se registra como origen).
+// Lo fija el enlace de entrada: IG «link in bio»/sticker → reservar.html?canal=instagram; FB → ?canal=facebook;
+// WhatsApp (enlace) → ?canal=whatsapp. Cualquier otro valor o su ausencia = "web". NO cambia la pantalla;
+// solo viaja como `channel` al buzón, y la bandeja «Solicitudes» del POS muestra de qué canal llegó.
+const CANALES = ["web", "instagram", "facebook", "whatsapp"];
+const CANAL = (() => { const c = new URLSearchParams(location.search).get("canal"); return CANALES.includes(c) ? c : "web"; })();
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -668,7 +682,7 @@ function chosenChannel(){ return contactOpts.querySelector('input:checked').valu
 
 async function submitRequest(btn, btnb){
   const wantsCall = chosenChannel() === 'call';
-  const payload = { verificationId: state.verificationId, code: codeValue(), serviceId: state.serviceId, branchId: state.branchId, startsAt: state.startsAt, firstName: state.firstName, channel: 'web', wantsCall };
+  const payload = { verificationId: state.verificationId, code: codeValue(), serviceId: state.serviceId, branchId: state.branchId, startsAt: state.startsAt, firstName: state.firstName, channel: CANAL, wantsCall };
   if(!wantsCall) payload.consent = { version: CONSENT.version, text: CONSENT.text };
   const err = document.getElementById('submit-err'); err.classList.remove('show');
   const lbl = isEn() ? 'Sending…' : 'Enviando…'; const old = btn.innerHTML;
